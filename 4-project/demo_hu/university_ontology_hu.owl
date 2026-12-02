@@ -1,0 +1,627 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:uca="http://example.org/smart-university-course-advisor#"
+>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#course_CS402">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#CoreCourse"/>
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#AdvancedCourse"/>
+    <rdfs:label xml:lang="en">CS402 Information Security</rdfs:label>
+    <uca:courseCode>CS402</uca:courseCode>
+    <uca:courseTitle>Information Security</uca:courseTitle>
+    <uca:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</uca:creditHours>
+    <uca:recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</uca:recommendedSemester>
+    <uca:belongsToDepartment rdf:resource="http://example.org/smart-university-course-advisor#dept_Department_of_Computer_Science_and_Information_Technology"/>
+    <uca:offeredInProgram rdf:resource="http://example.org/smart-university-course-advisor#program_BSAI"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Security"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Systems"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_CS302"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#course_AI322">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#ElectiveCourse"/>
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#AdvancedCourse"/>
+    <rdfs:label xml:lang="en">AI322 Deep Learning</rdfs:label>
+    <uca:courseCode>AI322</uca:courseCode>
+    <uca:courseTitle>Deep Learning</uca:courseTitle>
+    <uca:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</uca:creditHours>
+    <uca:recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</uca:recommendedSemester>
+    <uca:belongsToDepartment rdf:resource="http://example.org/smart-university-course-advisor#dept_Department_of_Computer_Science_and_Information_Technology"/>
+    <uca:offeredInProgram rdf:resource="http://example.org/smart-university-course-advisor#program_BSAI"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Deep_Learning"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Machine_Learning"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_AI310"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#course_CS200">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#CoreCourse"/>
+    <rdfs:label xml:lang="en">CS200 Data Structures and Algorithms</rdfs:label>
+    <uca:courseCode>CS200</uca:courseCode>
+    <uca:courseTitle>Data Structures and Algorithms</uca:courseTitle>
+    <uca:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</uca:creditHours>
+    <uca:recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</uca:recommendedSemester>
+    <uca:belongsToDepartment rdf:resource="http://example.org/smart-university-course-advisor#dept_Department_of_Computer_Science_and_Information_Technology"/>
+    <uca:offeredInProgram rdf:resource="http://example.org/smart-university-course-advisor#program_BSAI"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Algorithms"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Programming"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_CS102"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#course_CS302">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#CoreCourse"/>
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#AdvancedCourse"/>
+    <rdfs:label xml:lang="en">CS302 Computer Networks</rdfs:label>
+    <uca:courseCode>CS302</uca:courseCode>
+    <uca:courseTitle>Computer Networks</uca:courseTitle>
+    <uca:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</uca:creditHours>
+    <uca:recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</uca:recommendedSemester>
+    <uca:belongsToDepartment rdf:resource="http://example.org/smart-university-course-advisor#dept_Department_of_Computer_Science_and_Information_Technology"/>
+    <uca:offeredInProgram rdf:resource="http://example.org/smart-university-course-advisor#program_BSAI"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Systems"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Security"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_CS202"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#course_AI325">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#ElectiveCourse"/>
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#AdvancedCourse"/>
+    <rdfs:label xml:lang="en">AI325 Knowledge Based Systems</rdfs:label>
+    <uca:courseCode>AI325</uca:courseCode>
+    <uca:courseTitle>Knowledge Based Systems</uca:courseTitle>
+    <uca:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</uca:creditHours>
+    <uca:recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</uca:recommendedSemester>
+    <uca:belongsToDepartment rdf:resource="http://example.org/smart-university-course-advisor#dept_Department_of_Computer_Science_and_Information_Technology"/>
+    <uca:offeredInProgram rdf:resource="http://example.org/smart-university-course-advisor#program_BSAI"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Knowledge_Systems"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Artificial_Intelligence"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_AI311"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#subject_Artificial_Intelligence">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#Subject"/>
+    <rdfs:label xml:lang="en">Artificial Intelligence</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#course_AI312">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#CoreCourse"/>
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#AdvancedCourse"/>
+    <rdfs:label xml:lang="en">AI312 Machine Learning</rdfs:label>
+    <uca:courseCode>AI312</uca:courseCode>
+    <uca:courseTitle>Machine Learning</uca:courseTitle>
+    <uca:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</uca:creditHours>
+    <uca:recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</uca:recommendedSemester>
+    <uca:belongsToDepartment rdf:resource="http://example.org/smart-university-course-advisor#dept_Department_of_Computer_Science_and_Information_Technology"/>
+    <uca:offeredInProgram rdf:resource="http://example.org/smart-university-course-advisor#program_BSAI"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Machine_Learning"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Artificial_Intelligence"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_AI210"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_STAT202"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_MTH210"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#course_AI310">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#CoreCourse"/>
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#AdvancedCourse"/>
+    <rdfs:label xml:lang="en">AI310 Artificial Neural Networks</rdfs:label>
+    <uca:courseCode>AI310</uca:courseCode>
+    <uca:courseTitle>Artificial Neural Networks</uca:courseTitle>
+    <uca:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</uca:creditHours>
+    <uca:recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</uca:recommendedSemester>
+    <uca:belongsToDepartment rdf:resource="http://example.org/smart-university-course-advisor#dept_Department_of_Computer_Science_and_Information_Technology"/>
+    <uca:offeredInProgram rdf:resource="http://example.org/smart-university-course-advisor#program_BSAI"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Deep_Learning"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Machine_Learning"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_AI312"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#course_AI311">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#CoreCourse"/>
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#AdvancedCourse"/>
+    <rdfs:label xml:lang="en">AI311 Knowledge Representation and Reasoning</rdfs:label>
+    <uca:courseCode>AI311</uca:courseCode>
+    <uca:courseTitle>Knowledge Representation and Reasoning</uca:courseTitle>
+    <uca:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</uca:creditHours>
+    <uca:recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</uca:recommendedSemester>
+    <uca:belongsToDepartment rdf:resource="http://example.org/smart-university-course-advisor#dept_Department_of_Computer_Science_and_Information_Technology"/>
+    <uca:offeredInProgram rdf:resource="http://example.org/smart-university-course-advisor#program_BSAI"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Knowledge_Systems"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Artificial_Intelligence"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_CS312"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_CS201"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#courseTitle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">course title</rdfs:label>
+    <rdfs:comment xml:lang="en">Full course title.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/smart-university-course-advisor#Course"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#course_CS312">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#CoreCourse"/>
+    <rdfs:label xml:lang="en">CS312 Artificial Intelligence</rdfs:label>
+    <uca:courseCode>CS312</uca:courseCode>
+    <uca:courseTitle>Artificial Intelligence</uca:courseTitle>
+    <uca:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</uca:creditHours>
+    <uca:recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</uca:recommendedSemester>
+    <uca:belongsToDepartment rdf:resource="http://example.org/smart-university-course-advisor#dept_Department_of_Computer_Science_and_Information_Technology"/>
+    <uca:offeredInProgram rdf:resource="http://example.org/smart-university-course-advisor#program_BSAI"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Artificial_Intelligence"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Machine_Learning"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_CS200"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_CS201"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#course_CS100">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#CoreCourse"/>
+    <rdfs:label xml:lang="en">CS100 Programming Fundamentals</rdfs:label>
+    <uca:courseCode>CS100</uca:courseCode>
+    <uca:courseTitle>Programming Fundamentals</uca:courseTitle>
+    <uca:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</uca:creditHours>
+    <uca:recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</uca:recommendedSemester>
+    <uca:belongsToDepartment rdf:resource="http://example.org/smart-university-course-advisor#dept_Department_of_Computer_Science_and_Information_Technology"/>
+    <uca:offeredInProgram rdf:resource="http://example.org/smart-university-course-advisor#program_BSAI"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Programming"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Software_Engineering"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#course_SE300">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#CoreCourse"/>
+    <rdfs:label xml:lang="en">SE300 Database Systems</rdfs:label>
+    <uca:courseCode>SE300</uca:courseCode>
+    <uca:courseTitle>Database Systems</uca:courseTitle>
+    <uca:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</uca:creditHours>
+    <uca:recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</uca:recommendedSemester>
+    <uca:belongsToDepartment rdf:resource="http://example.org/smart-university-course-advisor#dept_Department_of_Computer_Science_and_Information_Technology"/>
+    <uca:offeredInProgram rdf:resource="http://example.org/smart-university-course-advisor#program_BSAI"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Databases"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_CS200"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#dept_Department_of_Computer_Science_and_Information_Technology">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#Department"/>
+    <rdfs:label xml:lang="en">Department of Computer Science and Information Technology</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#course_MTH210">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#CoreCourse"/>
+    <rdfs:label xml:lang="en">MTH210 Linear Algebra</rdfs:label>
+    <uca:courseCode>MTH210</uca:courseCode>
+    <uca:courseTitle>Linear Algebra</uca:courseTitle>
+    <uca:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</uca:creditHours>
+    <uca:recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</uca:recommendedSemester>
+    <uca:belongsToDepartment rdf:resource="http://example.org/smart-university-course-advisor#dept_Department_of_Mathematics"/>
+    <uca:offeredInProgram rdf:resource="http://example.org/smart-university-course-advisor#program_BSAI"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Mathematics"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Machine_Learning"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_MTH101"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncb61bef395dd4bd78c705853942dcbce">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/smart-university-course-advisor#enrolledInProgram"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/smart-university-course-advisor#Program"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#course_AI210">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#CoreCourse"/>
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#AdvancedCourse"/>
+    <rdfs:label xml:lang="en">AI210 Programming for Artificial Intelligence</rdfs:label>
+    <uca:courseCode>AI210</uca:courseCode>
+    <uca:courseTitle>Programming for Artificial Intelligence</uca:courseTitle>
+    <uca:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</uca:creditHours>
+    <uca:recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</uca:recommendedSemester>
+    <uca:belongsToDepartment rdf:resource="http://example.org/smart-university-course-advisor#dept_Department_of_Computer_Science_and_Information_Technology"/>
+    <uca:offeredInProgram rdf:resource="http://example.org/smart-university-course-advisor#program_BSAI"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Artificial_Intelligence"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Machine_Learning"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_CS312"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#coversSubject">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">covers subject</rdfs:label>
+    <rdfs:comment xml:lang="en">A subject area taught by the course.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/smart-university-course-advisor#Course"/>
+    <rdfs:range rdf:resource="http://example.org/smart-university-course-advisor#Subject"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#course_CS311">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#CoreCourse"/>
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#AdvancedCourse"/>
+    <rdfs:label xml:lang="en">CS311 Analysis of Algorithms</rdfs:label>
+    <uca:courseCode>CS311</uca:courseCode>
+    <uca:courseTitle>Analysis of Algorithms</uca:courseTitle>
+    <uca:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</uca:creditHours>
+    <uca:recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</uca:recommendedSemester>
+    <uca:belongsToDepartment rdf:resource="http://example.org/smart-university-course-advisor#dept_Department_of_Computer_Science_and_Information_Technology"/>
+    <uca:offeredInProgram rdf:resource="http://example.org/smart-university-course-advisor#program_BSAI"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Algorithms"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_CS200"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#interestedIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">interested in</rdfs:label>
+    <rdfs:comment xml:lang="en">A subject the student wants to study.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/smart-university-course-advisor#Student"/>
+    <rdfs:range rdf:resource="http://example.org/smart-university-course-advisor#Subject"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#course_MTH101">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#CoreCourse"/>
+    <rdfs:label xml:lang="en">MTH101 Calculus</rdfs:label>
+    <uca:courseCode>MTH101</uca:courseCode>
+    <uca:courseTitle>Calculus</uca:courseTitle>
+    <uca:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</uca:creditHours>
+    <uca:recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</uca:recommendedSemester>
+    <uca:belongsToDepartment rdf:resource="http://example.org/smart-university-course-advisor#dept_Department_of_Mathematics"/>
+    <uca:offeredInProgram rdf:resource="http://example.org/smart-university-course-advisor#program_BSAI"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Mathematics"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <rdfs:label xml:lang="en">Smart University Course Advisor Ontology</rdfs:label>
+    <rdfs:comment xml:lang="en">Ontology for a KRR-based university course advisor: students, courses, prerequisites, programs, departments, and subjects. Author: Muhammad Adnan.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#courseCode">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">course code</rdfs:label>
+    <rdfs:comment xml:lang="en">Unique course code, e.g. CS502.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/smart-university-course-advisor#Course"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#AdvancedCourse">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Advanced Course</rdfs:label>
+    <rdfs:comment xml:lang="en">A course recommended for semester 5 or later. RDFS inference classifies every AdvancedCourse individual as a Course.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/smart-university-course-advisor#Course"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#offeredInProgram">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">offered in program</rdfs:label>
+    <rdfs:comment xml:lang="en">A degree program whose curriculum includes the course.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/smart-university-course-advisor#Course"/>
+    <rdfs:range rdf:resource="http://example.org/smart-university-course-advisor#Program"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#program_BSAI">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#Program"/>
+    <rdfs:label xml:lang="en">BS Artificial Intelligence</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#course_AI313">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#CoreCourse"/>
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#AdvancedCourse"/>
+    <rdfs:label xml:lang="en">AI313 Computer Vision</rdfs:label>
+    <uca:courseCode>AI313</uca:courseCode>
+    <uca:courseTitle>Computer Vision</uca:courseTitle>
+    <uca:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</uca:creditHours>
+    <uca:recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</uca:recommendedSemester>
+    <uca:belongsToDepartment rdf:resource="http://example.org/smart-university-course-advisor#dept_Department_of_Computer_Science_and_Information_Technology"/>
+    <uca:offeredInProgram rdf:resource="http://example.org/smart-university-course-advisor#program_BSAI"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Computer_Vision"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Artificial_Intelligence"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_AI312"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_MTH210"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#course_CS211">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#CoreCourse"/>
+    <rdfs:label xml:lang="en">CS211 Digital Logic Design</rdfs:label>
+    <uca:courseCode>CS211</uca:courseCode>
+    <uca:courseTitle>Digital Logic Design</uca:courseTitle>
+    <uca:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</uca:creditHours>
+    <uca:recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</uca:recommendedSemester>
+    <uca:belongsToDepartment rdf:resource="http://example.org/smart-university-course-advisor#dept_Department_of_Computer_Science_and_Information_Technology"/>
+    <uca:offeredInProgram rdf:resource="http://example.org/smart-university-course-advisor#program_BSAI"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Systems"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#course_AI314">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#CoreCourse"/>
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#AdvancedCourse"/>
+    <rdfs:label xml:lang="en">AI314 Natural Language Processing</rdfs:label>
+    <uca:courseCode>AI314</uca:courseCode>
+    <uca:courseTitle>Natural Language Processing</uca:courseTitle>
+    <uca:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</uca:creditHours>
+    <uca:recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</uca:recommendedSemester>
+    <uca:belongsToDepartment rdf:resource="http://example.org/smart-university-course-advisor#dept_Department_of_Computer_Science_and_Information_Technology"/>
+    <uca:offeredInProgram rdf:resource="http://example.org/smart-university-course-advisor#program_BSAI"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Natural_Language_Processing"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Artificial_Intelligence"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_AI312"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9205608a9f4e47c7b6b76c0c0fc90eb5">
+    <rdf:first rdf:resource="http://example.org/smart-university-course-advisor#hasPrerequisite"/>
+    <rdf:rest rdf:nodeID="N28a95164b76f41a9b0c47a1ce568e467"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#course_STAT202">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#CoreCourse"/>
+    <rdfs:label xml:lang="en">STAT202 Probability and Statistics</rdfs:label>
+    <uca:courseCode>STAT202</uca:courseCode>
+    <uca:courseTitle>Probability and Statistics</uca:courseTitle>
+    <uca:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</uca:creditHours>
+    <uca:recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</uca:recommendedSemester>
+    <uca:belongsToDepartment rdf:resource="http://example.org/smart-university-course-advisor#dept_Department_of_Mathematics"/>
+    <uca:offeredInProgram rdf:resource="http://example.org/smart-university-course-advisor#program_BSAI"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Mathematics"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Machine_Learning"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_MTH101"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#course_CS201">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#CoreCourse"/>
+    <rdfs:label xml:lang="en">CS201 Discrete Structures</rdfs:label>
+    <uca:courseCode>CS201</uca:courseCode>
+    <uca:courseTitle>Discrete Structures</uca:courseTitle>
+    <uca:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</uca:creditHours>
+    <uca:recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</uca:recommendedSemester>
+    <uca:belongsToDepartment rdf:resource="http://example.org/smart-university-course-advisor#dept_Department_of_Computer_Science_and_Information_Technology"/>
+    <uca:offeredInProgram rdf:resource="http://example.org/smart-university-course-advisor#program_BSAI"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Mathematics"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Algorithms"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#creditHours">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">credit hours</rdfs:label>
+    <rdfs:comment xml:lang="en">Credit hours carried by the course.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/smart-university-course-advisor#Course"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#course_CS102">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#CoreCourse"/>
+    <rdfs:label xml:lang="en">CS102 Object Oriented Programming</rdfs:label>
+    <uca:courseCode>CS102</uca:courseCode>
+    <uca:courseTitle>Object Oriented Programming</uca:courseTitle>
+    <uca:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</uca:creditHours>
+    <uca:recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</uca:recommendedSemester>
+    <uca:belongsToDepartment rdf:resource="http://example.org/smart-university-course-advisor#dept_Department_of_Computer_Science_and_Information_Technology"/>
+    <uca:offeredInProgram rdf:resource="http://example.org/smart-university-course-advisor#program_BSAI"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Programming"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Software_Engineering"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_CS100"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#belongsToDepartment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">belongs to department</rdfs:label>
+    <rdfs:comment xml:lang="en">The department that offers the course.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/smart-university-course-advisor#Course"/>
+    <rdfs:range rdf:resource="http://example.org/smart-university-course-advisor#Department"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#course_CS210">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#CoreCourse"/>
+    <rdfs:label xml:lang="en">CS210 Computer Organization and Assembly Language</rdfs:label>
+    <uca:courseCode>CS210</uca:courseCode>
+    <uca:courseTitle>Computer Organization and Assembly Language</uca:courseTitle>
+    <uca:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</uca:creditHours>
+    <uca:recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</uca:recommendedSemester>
+    <uca:belongsToDepartment rdf:resource="http://example.org/smart-university-course-advisor#dept_Department_of_Computer_Science_and_Information_Technology"/>
+    <uca:offeredInProgram rdf:resource="http://example.org/smart-university-course-advisor#program_BSAI"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Systems"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_CS211"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#Student">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Student</rdfs:label>
+    <rdfs:comment xml:lang="en">A student seeking course advice.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/smart-university-course-advisor#Person"/>
+    <rdfs:subClassOf rdf:nodeID="Ncb61bef395dd4bd78c705853942dcbce"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#CoreCourse">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Core Course</rdfs:label>
+    <rdfs:comment xml:lang="en">A compulsory course in a program.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/smart-university-course-advisor#Course"/>
+    <owl:disjointWith rdf:resource="http://example.org/smart-university-course-advisor#ElectiveCourse"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4432d5d7429148bf90ba9fc08aa1e9ea">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/smart-university-course-advisor#recommendedSemester"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#course_SE301">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#CoreCourse"/>
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#AdvancedCourse"/>
+    <rdfs:label xml:lang="en">SE301 Software Engineering</rdfs:label>
+    <uca:courseCode>SE301</uca:courseCode>
+    <uca:courseTitle>Software Engineering</uca:courseTitle>
+    <uca:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</uca:creditHours>
+    <uca:recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</uca:recommendedSemester>
+    <uca:belongsToDepartment rdf:resource="http://example.org/smart-university-course-advisor#dept_Department_of_Computer_Science_and_Information_Technology"/>
+    <uca:offeredInProgram rdf:resource="http://example.org/smart-university-course-advisor#program_BSAI"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Software_Engineering"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_CS102"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#course_CS401">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#CoreCourse"/>
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#AdvancedCourse"/>
+    <rdfs:label xml:lang="en">CS401 Final Year Project II</rdfs:label>
+    <uca:courseCode>CS401</uca:courseCode>
+    <uca:courseTitle>Final Year Project II</uca:courseTitle>
+    <uca:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</uca:creditHours>
+    <uca:recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</uca:recommendedSemester>
+    <uca:belongsToDepartment rdf:resource="http://example.org/smart-university-course-advisor#dept_Department_of_Computer_Science_and_Information_Technology"/>
+    <uca:offeredInProgram rdf:resource="http://example.org/smart-university-course-advisor#program_BSAI"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Software_Engineering"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Artificial_Intelligence"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_CS400"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#Department">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Department</rdfs:label>
+    <rdfs:comment xml:lang="en">An academic department offering courses.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#course_CS400">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#CoreCourse"/>
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#AdvancedCourse"/>
+    <rdfs:label xml:lang="en">CS400 Final Year Project I</rdfs:label>
+    <uca:courseCode>CS400</uca:courseCode>
+    <uca:courseTitle>Final Year Project I</uca:courseTitle>
+    <uca:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</uca:creditHours>
+    <uca:recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</uca:recommendedSemester>
+    <uca:belongsToDepartment rdf:resource="http://example.org/smart-university-course-advisor#dept_Department_of_Computer_Science_and_Information_Technology"/>
+    <uca:offeredInProgram rdf:resource="http://example.org/smart-university-course-advisor#program_BSAI"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Software_Engineering"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Artificial_Intelligence"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_SE301"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#subject_Computer_Vision">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#Subject"/>
+    <rdfs:label xml:lang="en">Computer Vision</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#enrolledInProgram">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">enrolled in program</rdfs:label>
+    <rdfs:comment xml:lang="en">The degree program the student is enrolled in.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/smart-university-course-advisor#Student"/>
+    <rdfs:range rdf:resource="http://example.org/smart-university-course-advisor#Program"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#completedCourse">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">completed course</rdfs:label>
+    <rdfs:comment xml:lang="en">A course the student has passed.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/smart-university-course-advisor#Student"/>
+    <rdfs:range rdf:resource="http://example.org/smart-university-course-advisor#Course"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#subject_Mathematics">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#Subject"/>
+    <rdfs:label xml:lang="en">Mathematics</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#Course">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Course</rdfs:label>
+    <rdfs:comment xml:lang="en">A university course that a student may enroll in.</rdfs:comment>
+    <rdfs:subClassOf rdf:nodeID="N11c85e24e61d4c7aa0de5f9a55465722"/>
+    <rdfs:subClassOf rdf:nodeID="Nbeb5966ac87242e98d9e56c05a256585"/>
+    <rdfs:subClassOf rdf:nodeID="N2689d08aae4e4b8e8499a1ae69eed0a0"/>
+    <rdfs:subClassOf rdf:nodeID="N4432d5d7429148bf90ba9fc08aa1e9ea"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#studentId">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">student ID</rdfs:label>
+    <rdfs:comment xml:lang="en">University registration ID of the student.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/smart-university-course-advisor#Student"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#subject_Software_Engineering">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#Subject"/>
+    <rdfs:label xml:lang="en">Software Engineering</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#course_CS410">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#CoreCourse"/>
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#AdvancedCourse"/>
+    <rdfs:label xml:lang="en">CS410 Parallel and Distributed Computing</rdfs:label>
+    <uca:courseCode>CS410</uca:courseCode>
+    <uca:courseTitle>Parallel and Distributed Computing</uca:courseTitle>
+    <uca:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</uca:creditHours>
+    <uca:recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</uca:recommendedSemester>
+    <uca:belongsToDepartment rdf:resource="http://example.org/smart-university-course-advisor#dept_Department_of_Computer_Science_and_Information_Technology"/>
+    <uca:offeredInProgram rdf:resource="http://example.org/smart-university-course-advisor#program_BSAI"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Systems"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_CS202"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_CS302"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#Program">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Program</rdfs:label>
+    <rdfs:comment xml:lang="en">A degree program such as BS Artificial Intelligence.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N11c85e24e61d4c7aa0de5f9a55465722">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/smart-university-course-advisor#belongsToDepartment"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/smart-university-course-advisor#Department"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2689d08aae4e4b8e8499a1ae69eed0a0">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/smart-university-course-advisor#creditHours"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#recommendedSemester">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">recommended semester</rdfs:label>
+    <rdfs:comment xml:lang="en">Semester (1-8) in which the course is normally taken.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/smart-university-course-advisor#Course"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#subject_Algorithms">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#Subject"/>
+    <rdfs:label xml:lang="en">Algorithms</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#requiresTransitive">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+    <rdfs:label xml:lang="en">requires (transitive)</rdfs:label>
+    <rdfs:comment xml:lang="en">Transitive prerequisite closure, inferred by the property chain hasPrerequisite o hasPrerequisite -&gt; requiresTransitive.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/smart-university-course-advisor#Course"/>
+    <rdfs:range rdf:resource="http://example.org/smart-university-course-advisor#Course"/>
+    <owl:propertyChainAxiom rdf:nodeID="N9205608a9f4e47c7b6b76c0c0fc90eb5"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#course_CS202">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#CoreCourse"/>
+    <rdfs:label xml:lang="en">CS202 Operating Systems</rdfs:label>
+    <uca:courseCode>CS202</uca:courseCode>
+    <uca:courseTitle>Operating Systems</uca:courseTitle>
+    <uca:creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</uca:creditHours>
+    <uca:recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</uca:recommendedSemester>
+    <uca:belongsToDepartment rdf:resource="http://example.org/smart-university-course-advisor#dept_Department_of_Computer_Science_and_Information_Technology"/>
+    <uca:offeredInProgram rdf:resource="http://example.org/smart-university-course-advisor#program_BSAI"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Systems"/>
+    <uca:coversSubject rdf:resource="http://example.org/smart-university-course-advisor#subject_Software_Engineering"/>
+    <uca:hasPrerequisite rdf:resource="http://example.org/smart-university-course-advisor#course_CS200"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#subject_Programming">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#Subject"/>
+    <rdfs:label xml:lang="en">Programming</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#hasPrerequisite">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">has prerequisite</rdfs:label>
+    <rdfs:comment xml:lang="en">Direct prerequisite: the object course must be completed before the subject course.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/smart-university-course-advisor#Course"/>
+    <rdfs:range rdf:resource="http://example.org/smart-university-course-advisor#Course"/>
+    <rdfs:subPropertyOf rdf:resource="http://example.org/smart-university-course-advisor#requiresTransitive"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#subject_Deep_Learning">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#Subject"/>
+    <rdfs:label xml:lang="en">Deep Learning</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#Subject">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Subject</rdfs:label>
+    <rdfs:comment xml:lang="en">A subject area a course covers and a student may be interested in, e.g. Machine Learning.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#subject_Databases">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#Subject"/>
+    <rdfs:label xml:lang="en">Databases</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#ElectiveCourse">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Elective Course</rdfs:label>
+    <rdfs:comment xml:lang="en">An optional course a student may choose.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/smart-university-course-advisor#Course"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#currentSemester">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">current semester</rdfs:label>
+    <rdfs:comment xml:lang="en">Semester the student is currently in (1-8).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/smart-university-course-advisor#Student"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#subject_Machine_Learning">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#Subject"/>
+    <rdfs:label xml:lang="en">Machine Learning</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#subject_Knowledge_Systems">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#Subject"/>
+    <rdfs:label xml:lang="en">Knowledge Systems</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#Person">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Person</rdfs:label>
+    <rdfs:comment xml:lang="en">A person in the university domain.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#subject_Systems">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#Subject"/>
+    <rdfs:label xml:lang="en">Systems</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#dept_Department_of_Mathematics">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#Department"/>
+    <rdfs:label xml:lang="en">Department of Mathematics</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N28a95164b76f41a9b0c47a1ce568e467">
+    <rdf:first rdf:resource="http://example.org/smart-university-course-advisor#hasPrerequisite"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbeb5966ac87242e98d9e56c05a256585">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/smart-university-course-advisor#hasPrerequisite"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/smart-university-course-advisor#Course"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#subject_Natural_Language_Processing">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#Subject"/>
+    <rdfs:label xml:lang="en">Natural Language Processing</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/smart-university-course-advisor#subject_Security">
+    <rdf:type rdf:resource="http://example.org/smart-university-course-advisor#Subject"/>
+    <rdfs:label xml:lang="en">Security</rdfs:label>
+  </rdf:Description>
+</rdf:RDF>

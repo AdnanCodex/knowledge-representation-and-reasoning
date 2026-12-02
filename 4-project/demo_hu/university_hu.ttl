@@ -1,0 +1,612 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix uca: <http://example.org/smart-university-course-advisor#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+uca:Student rdfs:subClassOf uca:Person .
+
+uca:hasPrerequisite rdfs:subPropertyOf uca:requiresTransitive .
+
+uca:course_CS210 a uca:CoreCourse,
+        uca:Course ;
+    rdfs:label "CS210 Computer Organization and Assembly Language" ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science_and_Information_Technology ;
+    uca:courseCode "CS210" ;
+    uca:coversSubject uca:subject_Systems ;
+    uca:creditHours 4 ;
+    uca:hasPrerequisite uca:course_CS211 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 4 ;
+    uca:requiresTransitive uca:course_CS211 .
+
+uca:subject_Computer_Vision a uca:Subject ;
+    rdfs:label "Computer Vision" .
+
+uca:subject_Databases a uca:Subject ;
+    rdfs:label "Databases" .
+
+uca:subject_Natural_Language_Processing a uca:Subject ;
+    rdfs:label "Natural Language Processing" .
+
+uca:ElectiveCourse rdfs:subClassOf uca:Course .
+
+uca:course_CS211 a uca:CoreCourse,
+        uca:Course ;
+    rdfs:label "CS211 Digital Logic Design" ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science_and_Information_Technology ;
+    uca:courseCode "CS211" ;
+    uca:coversSubject uca:subject_Systems ;
+    uca:creditHours 4 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 3 ;
+    uca:unlocks uca:course_CS210 .
+
+uca:subject_Deep_Learning a uca:Subject ;
+    rdfs:label "Deep Learning" .
+
+uca:subject_Knowledge_Systems a uca:Subject ;
+    rdfs:label "Knowledge Systems" .
+
+uca:subject_Security a uca:Subject ;
+    rdfs:label "Security" .
+
+uca:course_CS311 a uca:AdvancedCourse,
+        uca:CoreCourse,
+        uca:Course ;
+    rdfs:label "CS311 Analysis of Algorithms" ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science_and_Information_Technology ;
+    uca:courseCode "CS311" ;
+    uca:coversSubject uca:subject_Algorithms ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS200 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 5 ;
+    uca:requiresTransitive uca:course_CS100,
+        uca:course_CS102,
+        uca:course_CS200 .
+
+uca:course_SE300 a uca:CoreCourse,
+        uca:Course ;
+    rdfs:label "SE300 Database Systems" ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science_and_Information_Technology ;
+    uca:courseCode "SE300" ;
+    uca:coversSubject uca:subject_Databases ;
+    uca:creditHours 4 ;
+    uca:hasPrerequisite uca:course_CS200 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 4 ;
+    uca:requiresTransitive uca:course_CS100,
+        uca:course_CS102,
+        uca:course_CS200 .
+
+uca:dept_Department_of_Mathematics a uca:Department ;
+    rdfs:label "Department of Mathematics" .
+
+uca:subject_Algorithms a uca:Subject ;
+    rdfs:label "Algorithms" .
+
+uca:subject_Programming a uca:Subject ;
+    rdfs:label "Programming" .
+
+uca:course_CS401 a uca:AdvancedCourse,
+        uca:CoreCourse,
+        uca:Course ;
+    rdfs:label "CS401 Final Year Project II" ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science_and_Information_Technology ;
+    uca:courseCode "CS401" ;
+    uca:coversSubject uca:subject_Artificial_Intelligence,
+        uca:subject_Software_Engineering ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS400 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 8 ;
+    uca:requiresTransitive uca:course_CS100,
+        uca:course_CS102,
+        uca:course_CS400,
+        uca:course_SE301 .
+
+uca:subject_Mathematics a uca:Subject ;
+    rdfs:label "Mathematics" .
+
+uca:course_CS400 a uca:AdvancedCourse,
+        uca:CoreCourse,
+        uca:Course ;
+    rdfs:label "CS400 Final Year Project I" ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science_and_Information_Technology ;
+    uca:courseCode "CS400" ;
+    uca:coversSubject uca:subject_Artificial_Intelligence,
+        uca:subject_Software_Engineering ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_SE301 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 7 ;
+    uca:requiresTransitive uca:course_CS100,
+        uca:course_CS102,
+        uca:course_SE301 ;
+    uca:unlocks uca:course_CS401 .
+
+uca:course_CS402 a uca:AdvancedCourse,
+        uca:CoreCourse,
+        uca:Course ;
+    rdfs:label "CS402 Information Security" ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science_and_Information_Technology ;
+    uca:courseCode "CS402" ;
+    uca:coversSubject uca:subject_Security,
+        uca:subject_Systems ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS302 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 6 ;
+    uca:requiresTransitive uca:course_CS100,
+        uca:course_CS102,
+        uca:course_CS200,
+        uca:course_CS202,
+        uca:course_CS302 .
+
+uca:course_CS410 a uca:AdvancedCourse,
+        uca:CoreCourse,
+        uca:Course ;
+    rdfs:label "CS410 Parallel and Distributed Computing" ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science_and_Information_Technology ;
+    uca:courseCode "CS410" ;
+    uca:coversSubject uca:subject_Systems ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS202,
+        uca:course_CS302 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 7 ;
+    uca:requiresTransitive uca:course_CS100,
+        uca:course_CS102,
+        uca:course_CS200,
+        uca:course_CS202,
+        uca:course_CS302 .
+
+uca:course_SE301 a uca:AdvancedCourse,
+        uca:CoreCourse,
+        uca:Course ;
+    rdfs:label "SE301 Software Engineering" ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science_and_Information_Technology ;
+    uca:courseCode "SE301" ;
+    uca:coversSubject uca:subject_Software_Engineering ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS102 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 5 ;
+    uca:requiresTransitive uca:course_CS100,
+        uca:course_CS102 ;
+    uca:unlocks uca:course_CS400,
+        uca:course_CS401 .
+
+uca:course_AI325 a uca:AdvancedCourse,
+        uca:Course,
+        uca:ElectiveCourse ;
+    rdfs:label "AI325 Knowledge Based Systems" ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science_and_Information_Technology ;
+    uca:courseCode "AI325" ;
+    uca:coversSubject uca:subject_Artificial_Intelligence,
+        uca:subject_Knowledge_Systems ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_AI311 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 7 ;
+    uca:requiresTransitive uca:course_AI311,
+        uca:course_CS100,
+        uca:course_CS102,
+        uca:course_CS200,
+        uca:course_CS201,
+        uca:course_CS312 .
+
+uca:subject_Software_Engineering a uca:Subject ;
+    rdfs:label "Software Engineering" .
+
+uca:subject_Systems a uca:Subject ;
+    rdfs:label "Systems" .
+
+uca:course_AI311 a uca:AdvancedCourse,
+        uca:CoreCourse,
+        uca:Course ;
+    rdfs:label "AI311 Knowledge Representation and Reasoning" ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science_and_Information_Technology ;
+    uca:courseCode "AI311" ;
+    uca:coversSubject uca:subject_Artificial_Intelligence,
+        uca:subject_Knowledge_Systems ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS201,
+        uca:course_CS312 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 6 ;
+    uca:requiresTransitive uca:course_CS100,
+        uca:course_CS102,
+        uca:course_CS200,
+        uca:course_CS201,
+        uca:course_CS312 ;
+    uca:unlocks uca:course_AI325 .
+
+uca:course_STAT202 a uca:CoreCourse,
+        uca:Course ;
+    rdfs:label "STAT202 Probability and Statistics" ;
+    uca:belongsToDepartment uca:dept_Department_of_Mathematics ;
+    uca:courseCode "STAT202" ;
+    uca:coversSubject uca:subject_Machine_Learning,
+        uca:subject_Mathematics ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_MTH101 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 3 ;
+    uca:requiresTransitive uca:course_MTH101 ;
+    uca:unlocks uca:course_AI310,
+        uca:course_AI312,
+        uca:course_AI313,
+        uca:course_AI314,
+        uca:course_AI322 .
+
+uca:subject_Machine_Learning a uca:Subject ;
+    rdfs:label "Machine Learning" .
+
+uca:course_CS202 a uca:CoreCourse,
+        uca:Course ;
+    rdfs:label "CS202 Operating Systems" ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science_and_Information_Technology ;
+    uca:courseCode "CS202" ;
+    uca:coversSubject uca:subject_Software_Engineering,
+        uca:subject_Systems ;
+    uca:creditHours 4 ;
+    uca:hasPrerequisite uca:course_CS200 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 4 ;
+    uca:requiresTransitive uca:course_CS100,
+        uca:course_CS102,
+        uca:course_CS200 ;
+    uca:unlocks uca:course_CS302,
+        uca:course_CS402,
+        uca:course_CS410 .
+
+uca:course_CS302 a uca:AdvancedCourse,
+        uca:CoreCourse,
+        uca:Course ;
+    rdfs:label "CS302 Computer Networks" ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science_and_Information_Technology ;
+    uca:courseCode "CS302" ;
+    uca:coversSubject uca:subject_Security,
+        uca:subject_Systems ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS202 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 5 ;
+    uca:requiresTransitive uca:course_CS100,
+        uca:course_CS102,
+        uca:course_CS200,
+        uca:course_CS202 ;
+    uca:unlocks uca:course_CS402,
+        uca:course_CS410 .
+
+uca:course_MTH210 a uca:CoreCourse,
+        uca:Course ;
+    rdfs:label "MTH210 Linear Algebra" ;
+    uca:belongsToDepartment uca:dept_Department_of_Mathematics ;
+    uca:courseCode "MTH210" ;
+    uca:coversSubject uca:subject_Machine_Learning,
+        uca:subject_Mathematics ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_MTH101 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 2 ;
+    uca:requiresTransitive uca:course_MTH101 ;
+    uca:unlocks uca:course_AI310,
+        uca:course_AI312,
+        uca:course_AI313,
+        uca:course_AI314,
+        uca:course_AI322 .
+
+uca:course_MTH101 a uca:CoreCourse,
+        uca:Course ;
+    rdfs:label "MTH101 Calculus" ;
+    uca:belongsToDepartment uca:dept_Department_of_Mathematics ;
+    uca:courseCode "MTH101" ;
+    uca:coversSubject uca:subject_Mathematics ;
+    uca:creditHours 3 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 1 ;
+    uca:unlocks uca:course_AI310,
+        uca:course_AI312,
+        uca:course_AI313,
+        uca:course_AI314,
+        uca:course_AI322,
+        uca:course_MTH210,
+        uca:course_STAT202 .
+
+uca:subject_Artificial_Intelligence a uca:Subject ;
+    rdfs:label "Artificial Intelligence" .
+
+uca:course_AI313 a uca:AdvancedCourse,
+        uca:CoreCourse,
+        uca:Course ;
+    rdfs:label "AI313 Computer Vision" ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science_and_Information_Technology ;
+    uca:courseCode "AI313" ;
+    uca:coversSubject uca:subject_Artificial_Intelligence,
+        uca:subject_Computer_Vision ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_AI312,
+        uca:course_MTH210 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 7 ;
+    uca:requiresTransitive uca:course_AI210,
+        uca:course_AI312,
+        uca:course_CS100,
+        uca:course_CS102,
+        uca:course_CS200,
+        uca:course_CS201,
+        uca:course_CS312,
+        uca:course_MTH101,
+        uca:course_MTH210,
+        uca:course_STAT202 .
+
+uca:course_AI314 a uca:AdvancedCourse,
+        uca:CoreCourse,
+        uca:Course ;
+    rdfs:label "AI314 Natural Language Processing" ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science_and_Information_Technology ;
+    uca:courseCode "AI314" ;
+    uca:coversSubject uca:subject_Artificial_Intelligence,
+        uca:subject_Natural_Language_Processing ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_AI312 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 7 ;
+    uca:requiresTransitive uca:course_AI210,
+        uca:course_AI312,
+        uca:course_CS100,
+        uca:course_CS102,
+        uca:course_CS200,
+        uca:course_CS201,
+        uca:course_CS312,
+        uca:course_MTH101,
+        uca:course_MTH210,
+        uca:course_STAT202 .
+
+uca:course_AI210 a uca:AdvancedCourse,
+        uca:CoreCourse,
+        uca:Course ;
+    rdfs:label "AI210 Programming for Artificial Intelligence" ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science_and_Information_Technology ;
+    uca:courseCode "AI210" ;
+    uca:coversSubject uca:subject_Artificial_Intelligence,
+        uca:subject_Machine_Learning ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS312 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 5 ;
+    uca:requiresTransitive uca:course_CS100,
+        uca:course_CS102,
+        uca:course_CS200,
+        uca:course_CS201,
+        uca:course_CS312 ;
+    uca:unlocks uca:course_AI310,
+        uca:course_AI312,
+        uca:course_AI313,
+        uca:course_AI314,
+        uca:course_AI322 .
+
+uca:course_AI322 a uca:AdvancedCourse,
+        uca:Course,
+        uca:ElectiveCourse ;
+    rdfs:label "AI322 Deep Learning" ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science_and_Information_Technology ;
+    uca:courseCode "AI322" ;
+    uca:coversSubject uca:subject_Deep_Learning,
+        uca:subject_Machine_Learning ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_AI310 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 7 ;
+    uca:requiresTransitive uca:course_AI210,
+        uca:course_AI310,
+        uca:course_AI312,
+        uca:course_CS100,
+        uca:course_CS102,
+        uca:course_CS200,
+        uca:course_CS201,
+        uca:course_CS312,
+        uca:course_MTH101,
+        uca:course_MTH210,
+        uca:course_STAT202 .
+
+uca:course_CS201 a uca:CoreCourse,
+        uca:Course ;
+    rdfs:label "CS201 Discrete Structures" ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science_and_Information_Technology ;
+    uca:courseCode "CS201" ;
+    uca:coversSubject uca:subject_Algorithms,
+        uca:subject_Mathematics ;
+    uca:creditHours 3 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 2 ;
+    uca:unlocks uca:course_AI210,
+        uca:course_AI310,
+        uca:course_AI311,
+        uca:course_AI312,
+        uca:course_AI313,
+        uca:course_AI314,
+        uca:course_AI322,
+        uca:course_AI325,
+        uca:course_CS312 .
+
+uca:course_AI310 a uca:AdvancedCourse,
+        uca:CoreCourse,
+        uca:Course ;
+    rdfs:label "AI310 Artificial Neural Networks" ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science_and_Information_Technology ;
+    uca:courseCode "AI310" ;
+    uca:coversSubject uca:subject_Deep_Learning,
+        uca:subject_Machine_Learning ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_AI312 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 6 ;
+    uca:requiresTransitive uca:course_AI210,
+        uca:course_AI312,
+        uca:course_CS100,
+        uca:course_CS102,
+        uca:course_CS200,
+        uca:course_CS201,
+        uca:course_CS312,
+        uca:course_MTH101,
+        uca:course_MTH210,
+        uca:course_STAT202 ;
+    uca:unlocks uca:course_AI322 .
+
+uca:course_CS312 a uca:CoreCourse,
+        uca:Course ;
+    rdfs:label "CS312 Artificial Intelligence" ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science_and_Information_Technology ;
+    uca:courseCode "CS312" ;
+    uca:coversSubject uca:subject_Artificial_Intelligence,
+        uca:subject_Machine_Learning ;
+    uca:creditHours 4 ;
+    uca:hasPrerequisite uca:course_CS200,
+        uca:course_CS201 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 4 ;
+    uca:requiresTransitive uca:course_CS100,
+        uca:course_CS102,
+        uca:course_CS200,
+        uca:course_CS201 ;
+    uca:unlocks uca:course_AI210,
+        uca:course_AI310,
+        uca:course_AI311,
+        uca:course_AI312,
+        uca:course_AI313,
+        uca:course_AI314,
+        uca:course_AI322,
+        uca:course_AI325 .
+
+uca:AdvancedCourse rdfs:subClassOf uca:Course .
+
+uca:course_AI312 a uca:AdvancedCourse,
+        uca:CoreCourse,
+        uca:Course ;
+    rdfs:label "AI312 Machine Learning" ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science_and_Information_Technology ;
+    uca:courseCode "AI312" ;
+    uca:coversSubject uca:subject_Artificial_Intelligence,
+        uca:subject_Machine_Learning ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_AI210,
+        uca:course_MTH210,
+        uca:course_STAT202 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 6 ;
+    uca:requiresTransitive uca:course_AI210,
+        uca:course_CS100,
+        uca:course_CS102,
+        uca:course_CS200,
+        uca:course_CS201,
+        uca:course_CS312,
+        uca:course_MTH101,
+        uca:course_MTH210,
+        uca:course_STAT202 ;
+    uca:unlocks uca:course_AI310,
+        uca:course_AI313,
+        uca:course_AI314,
+        uca:course_AI322 .
+
+uca:course_CS100 a uca:CoreCourse,
+        uca:Course ;
+    rdfs:label "CS100 Programming Fundamentals" ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science_and_Information_Technology ;
+    uca:courseCode "CS100" ;
+    uca:coversSubject uca:subject_Programming,
+        uca:subject_Software_Engineering ;
+    uca:creditHours 4 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 1 ;
+    uca:unlocks uca:course_AI210,
+        uca:course_AI310,
+        uca:course_AI311,
+        uca:course_AI312,
+        uca:course_AI313,
+        uca:course_AI314,
+        uca:course_AI322,
+        uca:course_AI325,
+        uca:course_CS102,
+        uca:course_CS200,
+        uca:course_CS202,
+        uca:course_CS302,
+        uca:course_CS311,
+        uca:course_CS312,
+        uca:course_CS400,
+        uca:course_CS401,
+        uca:course_CS402,
+        uca:course_CS410,
+        uca:course_SE300,
+        uca:course_SE301 .
+
+uca:course_CS200 a uca:CoreCourse,
+        uca:Course ;
+    rdfs:label "CS200 Data Structures and Algorithms" ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science_and_Information_Technology ;
+    uca:courseCode "CS200" ;
+    uca:coversSubject uca:subject_Algorithms,
+        uca:subject_Programming ;
+    uca:creditHours 4 ;
+    uca:hasPrerequisite uca:course_CS102 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 3 ;
+    uca:requiresTransitive uca:course_CS100,
+        uca:course_CS102 ;
+    uca:unlocks uca:course_AI210,
+        uca:course_AI310,
+        uca:course_AI311,
+        uca:course_AI312,
+        uca:course_AI313,
+        uca:course_AI314,
+        uca:course_AI322,
+        uca:course_AI325,
+        uca:course_CS202,
+        uca:course_CS302,
+        uca:course_CS311,
+        uca:course_CS312,
+        uca:course_CS402,
+        uca:course_CS410,
+        uca:course_SE300 .
+
+uca:course_CS102 a uca:CoreCourse,
+        uca:Course ;
+    rdfs:label "CS102 Object Oriented Programming" ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science_and_Information_Technology ;
+    uca:courseCode "CS102" ;
+    uca:coversSubject uca:subject_Programming,
+        uca:subject_Software_Engineering ;
+    uca:creditHours 4 ;
+    uca:hasPrerequisite uca:course_CS100 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 2 ;
+    uca:requiresTransitive uca:course_CS100 ;
+    uca:unlocks uca:course_AI210,
+        uca:course_AI310,
+        uca:course_AI311,
+        uca:course_AI312,
+        uca:course_AI313,
+        uca:course_AI314,
+        uca:course_AI322,
+        uca:course_AI325,
+        uca:course_CS200,
+        uca:course_CS202,
+        uca:course_CS302,
+        uca:course_CS311,
+        uca:course_CS312,
+        uca:course_CS400,
+        uca:course_CS401,
+        uca:course_CS402,
+        uca:course_CS410,
+        uca:course_SE300,
+        uca:course_SE301 .
+
+uca:dept_Department_of_Computer_Science_and_Information_Technology a uca:Department ;
+    rdfs:label "Department of Computer Science and Information Technology" .
+
+uca:CoreCourse rdfs:subClassOf uca:Course .
+
+uca:program_BSAI a uca:Program ;
+    rdfs:label "BS Artificial Intelligence" .
+

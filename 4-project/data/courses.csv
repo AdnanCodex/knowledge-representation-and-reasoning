@@ -1,0 +1,28 @@
+code,title,credit_hours,recommended_semester,department,programs,prerequisites,subjects,category
+CS101,Programming Fundamentals,3,1,Department of Computer Science,BS Artificial Intelligence;BS Computer Science,,Programming;Software Engineering,Core
+CS102,Introduction to Computing,2,1,Department of Computer Science,BS Artificial Intelligence;BS Computer Science,,Computing Fundamentals;Programming,Core
+MTH101,Calculus I,3,1,Department of Mathematics,BS Artificial Intelligence;BS Computer Science,,Mathematics,Core
+CS201,Object-Oriented Programming,3,2,Department of Computer Science,BS Artificial Intelligence;BS Computer Science,CS101,Programming;Software Engineering,Core
+MTH201,Linear Algebra,3,2,Department of Mathematics,BS Artificial Intelligence;BS Computer Science,MTH101,Mathematics;Machine Learning,Core
+CS202,Discrete Structures,3,2,Department of Computer Science,BS Artificial Intelligence;BS Computer Science,MTH101,Mathematics;Algorithms,Core
+CS301,Data Structures and Algorithms,3,3,Department of Computer Science,BS Artificial Intelligence;BS Computer Science,CS201;CS202,Algorithms;Programming,Core
+MTH301,Probability and Statistics,3,3,Department of Mathematics,BS Artificial Intelligence;BS Computer Science,MTH101,Mathematics;Data Science,Core
+CS302,Database Systems,3,3,Department of Computer Science,BS Artificial Intelligence;BS Computer Science,CS201,Databases;Data Science,Core
+CS303,Computer Networks,3,4,Department of Computer Science,BS Artificial Intelligence;BS Computer Science,CS301,Networks;Cybersecurity,Core
+CS401,Operating Systems,3,4,Department of Computer Science,BS Artificial Intelligence;BS Computer Science,CS301,Operating Systems;Software Engineering,Core
+CS402,Theory of Automata,3,4,Department of Computer Science,BS Artificial Intelligence;BS Computer Science,CS202,Algorithms;Artificial Intelligence,Core
+CS403,Software Engineering,3,4,Department of Computer Science,BS Artificial Intelligence;BS Computer Science,CS201;CS302,Software Engineering,Core
+CS501,Artificial Intelligence,3,5,Department of Artificial Intelligence,BS Artificial Intelligence;BS Computer Science,CS301;MTH301,Artificial Intelligence;Machine Learning,Core
+CS502,Machine Learning,3,5,Department of Artificial Intelligence,BS Artificial Intelligence;BS Computer Science,CS501;MTH201;MTH301,Machine Learning;Data Science;Artificial Intelligence,Core
+CS503,Data Mining,3,5,Department of Artificial Intelligence,BS Artificial Intelligence,CS302;MTH301,Data Science;Machine Learning,Elective
+CS601,Deep Learning,3,6,Department of Artificial Intelligence,BS Artificial Intelligence,CS502,Deep Learning;Machine Learning;Artificial Intelligence,Core
+CS602,Natural Language Processing,3,6,Department of Artificial Intelligence,BS Artificial Intelligence,CS502;CS402,Natural Language Processing;Artificial Intelligence,Elective
+CS603,Computer Vision,3,6,Department of Artificial Intelligence,BS Artificial Intelligence,CS502;MTH201,Computer Vision;Artificial Intelligence,Elective
+CS604,Knowledge Representation and Reasoning,3,6,Department of Artificial Intelligence,BS Artificial Intelligence,CS501;CS402,Knowledge Representation;Artificial Intelligence,Core
+CS701,Generative AI,3,7,Department of Artificial Intelligence,BS Artificial Intelligence,CS601,Generative AI;Deep Learning,Elective
+CS702,Reinforcement Learning,3,7,Department of Artificial Intelligence,BS Artificial Intelligence,CS502;MTH301,Reinforcement Learning;Machine Learning,Elective
+CS703,Big Data Analytics,3,7,Department of Artificial Intelligence,BS Artificial Intelligence,CS503;CS302,Data Science;Big Data,Elective
+CS704,Cyber Security,3,7,Department of Computer Science,BS Artificial Intelligence;BS Computer Science,CS401;CS303,Cybersecurity;Networks,Elective
+CS801,AI Agents and Intelligent Systems,3,8,Department of Artificial Intelligence,BS Artificial Intelligence,CS604;CS601,AI Agents;Generative AI;Artificial Intelligence,Elective
+CS802,Final Year Project,6,8,Department of Artificial Intelligence,BS Artificial Intelligence;BS Computer Science,CS403;CS501,Software Engineering;Artificial Intelligence,Core
+CS803,Robotics,3,8,Department of Artificial Intelligence,BS Artificial Intelligence,CS501;MTH201,Robotics;Artificial Intelligence,Elective

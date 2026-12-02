@@ -1,0 +1,28 @@
+code,title,credit_hours,recommended_semester,department,programs,prerequisites,subjects,category
+CS100,Programming Fundamentals,4,1,Department of Computer Science and Information Technology,BS Artificial Intelligence,,Programming;Software Engineering,Core
+MTH101,Calculus,3,1,Department of Mathematics,BS Artificial Intelligence,,Mathematics,Core
+CS102,Object Oriented Programming,4,2,Department of Computer Science and Information Technology,BS Artificial Intelligence,CS100,Programming;Software Engineering,Core
+CS201,Discrete Structures,3,2,Department of Computer Science and Information Technology,BS Artificial Intelligence,,Mathematics;Algorithms,Core
+MTH210,Linear Algebra,3,2,Department of Mathematics,BS Artificial Intelligence,MTH101,Mathematics;Machine Learning,Core
+CS200,Data Structures and Algorithms,4,3,Department of Computer Science and Information Technology,BS Artificial Intelligence,CS102,Algorithms;Programming,Core
+CS211,Digital Logic Design,4,3,Department of Computer Science and Information Technology,BS Artificial Intelligence,,Systems,Core
+STAT202,Probability and Statistics,3,3,Department of Mathematics,BS Artificial Intelligence,MTH101,Mathematics;Machine Learning,Core
+CS210,Computer Organization and Assembly Language,4,4,Department of Computer Science and Information Technology,BS Artificial Intelligence,CS211,Systems,Core
+CS202,Operating Systems,4,4,Department of Computer Science and Information Technology,BS Artificial Intelligence,CS200,Systems;Software Engineering,Core
+SE300,Database Systems,4,4,Department of Computer Science and Information Technology,BS Artificial Intelligence,CS200,Databases,Core
+CS312,Artificial Intelligence,4,4,Department of Computer Science and Information Technology,BS Artificial Intelligence,CS200;CS201,Artificial Intelligence;Machine Learning,Core
+CS311,Analysis of Algorithms,3,5,Department of Computer Science and Information Technology,BS Artificial Intelligence,CS200,Algorithms,Core
+AI210,Programming for Artificial Intelligence,3,5,Department of Computer Science and Information Technology,BS Artificial Intelligence,CS312,Artificial Intelligence;Machine Learning,Core
+SE301,Software Engineering,3,5,Department of Computer Science and Information Technology,BS Artificial Intelligence,CS102,Software Engineering,Core
+CS302,Computer Networks,3,5,Department of Computer Science and Information Technology,BS Artificial Intelligence,CS202,Systems;Security,Core
+AI312,Machine Learning,3,6,Department of Computer Science and Information Technology,BS Artificial Intelligence,AI210;STAT202;MTH210,Machine Learning;Artificial Intelligence,Core
+AI311,Knowledge Representation and Reasoning,3,6,Department of Computer Science and Information Technology,BS Artificial Intelligence,CS312;CS201,Knowledge Systems;Artificial Intelligence,Core
+AI310,Artificial Neural Networks,3,6,Department of Computer Science and Information Technology,BS Artificial Intelligence,AI312,Deep Learning;Machine Learning,Core
+CS402,Information Security,3,6,Department of Computer Science and Information Technology,BS Artificial Intelligence,CS302,Security;Systems,Core
+AI322,Deep Learning,3,7,Department of Computer Science and Information Technology,BS Artificial Intelligence,AI310,Deep Learning;Machine Learning,Elective
+AI314,Natural Language Processing,3,7,Department of Computer Science and Information Technology,BS Artificial Intelligence,AI312,Natural Language Processing;Artificial Intelligence,Core
+AI313,Computer Vision,3,7,Department of Computer Science and Information Technology,BS Artificial Intelligence,AI312;MTH210,Computer Vision;Artificial Intelligence,Core
+AI325,Knowledge Based Systems,3,7,Department of Computer Science and Information Technology,BS Artificial Intelligence,AI311,Knowledge Systems;Artificial Intelligence,Elective
+CS410,Parallel and Distributed Computing,3,7,Department of Computer Science and Information Technology,BS Artificial Intelligence,CS202;CS302,Systems,Core
+CS400,Final Year Project I,3,7,Department of Computer Science and Information Technology,BS Artificial Intelligence,SE301,Software Engineering;Artificial Intelligence,Core
+CS401,Final Year Project II,3,8,Department of Computer Science and Information Technology,BS Artificial Intelligence,CS400,Software Engineering;Artificial Intelligence,Core

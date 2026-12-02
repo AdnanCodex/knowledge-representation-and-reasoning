@@ -1,0 +1,51 @@
+[
+  {
+    "student_id": "HU-BSAI-2026-001",
+    "name": "Ayesha Khan",
+    "current_semester": 1,
+    "completed_courses": [],
+    "interests": [
+      "Artificial Intelligence"
+    ],
+    "scenario": "Fresh HU student."
+  },
+  {
+    "student_id": "HU-BSAI-2024-017",
+    "name": "Ali Raza",
+    "current_semester": 5,
+    "completed_courses": [
+      "CS100",
+      "MTH101",
+      "CS102",
+      "CS201",
+      "MTH210",
+      "CS200",
+      "CS211",
+      "STAT202",
+      "CS210",
+      "CS202",
+      "SE300",
+      "CS312"
+    ],
+    "interests": [
+      "Machine Learning",
+      "Knowledge Systems"
+    ],
+    "scenario": "HU semesters 1-4 complete; AI322 Deep Learning shows the 7-edge chain."
+  },
+  {
+    "student_id": "HU-BSAI-2023-042",
+    "name": "Bilal Ahmed",
+    "current_semester": 6,
+    "completed_courses": [
+      "CS100",
+      "MTH101",
+      "CS102",
+      "AI312"
+    ],
+    "interests": [
+      "Deep Learning"
+    ],
+    "scenario": "Broken record: AI312 done without its chain."
+  }
+]

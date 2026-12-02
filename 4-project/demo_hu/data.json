@@ -1,0 +1,547 @@
+{
+  "courses": [
+    {
+      "code": "CS100",
+      "title": "Programming Fundamentals",
+      "credit_hours": 4,
+      "recommended_semester": 1,
+      "department": "Department of Computer Science and Information Technology",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [],
+      "subjects": [
+        "Programming",
+        "Software Engineering"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "MTH101",
+      "title": "Calculus",
+      "credit_hours": 3,
+      "recommended_semester": 1,
+      "department": "Department of Mathematics",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [],
+      "subjects": [
+        "Mathematics"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "CS102",
+      "title": "Object Oriented Programming",
+      "credit_hours": 4,
+      "recommended_semester": 2,
+      "department": "Department of Computer Science and Information Technology",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "CS100"
+      ],
+      "subjects": [
+        "Programming",
+        "Software Engineering"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "CS201",
+      "title": "Discrete Structures",
+      "credit_hours": 3,
+      "recommended_semester": 2,
+      "department": "Department of Computer Science and Information Technology",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [],
+      "subjects": [
+        "Mathematics",
+        "Algorithms"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "MTH210",
+      "title": "Linear Algebra",
+      "credit_hours": 3,
+      "recommended_semester": 2,
+      "department": "Department of Mathematics",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "MTH101"
+      ],
+      "subjects": [
+        "Mathematics",
+        "Machine Learning"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "CS200",
+      "title": "Data Structures and Algorithms",
+      "credit_hours": 4,
+      "recommended_semester": 3,
+      "department": "Department of Computer Science and Information Technology",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "CS102"
+      ],
+      "subjects": [
+        "Algorithms",
+        "Programming"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "CS211",
+      "title": "Digital Logic Design",
+      "credit_hours": 4,
+      "recommended_semester": 3,
+      "department": "Department of Computer Science and Information Technology",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [],
+      "subjects": [
+        "Systems"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "STAT202",
+      "title": "Probability and Statistics",
+      "credit_hours": 3,
+      "recommended_semester": 3,
+      "department": "Department of Mathematics",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "MTH101"
+      ],
+      "subjects": [
+        "Mathematics",
+        "Machine Learning"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "CS210",
+      "title": "Computer Organization and Assembly Language",
+      "credit_hours": 4,
+      "recommended_semester": 4,
+      "department": "Department of Computer Science and Information Technology",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "CS211"
+      ],
+      "subjects": [
+        "Systems"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "CS202",
+      "title": "Operating Systems",
+      "credit_hours": 4,
+      "recommended_semester": 4,
+      "department": "Department of Computer Science and Information Technology",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "CS200"
+      ],
+      "subjects": [
+        "Systems",
+        "Software Engineering"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "SE300",
+      "title": "Database Systems",
+      "credit_hours": 4,
+      "recommended_semester": 4,
+      "department": "Department of Computer Science and Information Technology",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "CS200"
+      ],
+      "subjects": [
+        "Databases"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "CS312",
+      "title": "Artificial Intelligence",
+      "credit_hours": 4,
+      "recommended_semester": 4,
+      "department": "Department of Computer Science and Information Technology",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "CS200",
+        "CS201"
+      ],
+      "subjects": [
+        "Artificial Intelligence",
+        "Machine Learning"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "CS311",
+      "title": "Analysis of Algorithms",
+      "credit_hours": 3,
+      "recommended_semester": 5,
+      "department": "Department of Computer Science and Information Technology",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "CS200"
+      ],
+      "subjects": [
+        "Algorithms"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "AI210",
+      "title": "Programming for Artificial Intelligence",
+      "credit_hours": 3,
+      "recommended_semester": 5,
+      "department": "Department of Computer Science and Information Technology",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "CS312"
+      ],
+      "subjects": [
+        "Artificial Intelligence",
+        "Machine Learning"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "SE301",
+      "title": "Software Engineering",
+      "credit_hours": 3,
+      "recommended_semester": 5,
+      "department": "Department of Computer Science and Information Technology",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "CS102"
+      ],
+      "subjects": [
+        "Software Engineering"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "CS302",
+      "title": "Computer Networks",
+      "credit_hours": 3,
+      "recommended_semester": 5,
+      "department": "Department of Computer Science and Information Technology",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "CS202"
+      ],
+      "subjects": [
+        "Systems",
+        "Security"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "AI312",
+      "title": "Machine Learning",
+      "credit_hours": 3,
+      "recommended_semester": 6,
+      "department": "Department of Computer Science and Information Technology",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "AI210",
+        "STAT202",
+        "MTH210"
+      ],
+      "subjects": [
+        "Machine Learning",
+        "Artificial Intelligence"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "AI311",
+      "title": "Knowledge Representation and Reasoning",
+      "credit_hours": 3,
+      "recommended_semester": 6,
+      "department": "Department of Computer Science and Information Technology",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "CS312",
+        "CS201"
+      ],
+      "subjects": [
+        "Knowledge Systems",
+        "Artificial Intelligence"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "AI310",
+      "title": "Artificial Neural Networks",
+      "credit_hours": 3,
+      "recommended_semester": 6,
+      "department": "Department of Computer Science and Information Technology",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "AI312"
+      ],
+      "subjects": [
+        "Deep Learning",
+        "Machine Learning"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "CS402",
+      "title": "Information Security",
+      "credit_hours": 3,
+      "recommended_semester": 6,
+      "department": "Department of Computer Science and Information Technology",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "CS302"
+      ],
+      "subjects": [
+        "Security",
+        "Systems"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "AI322",
+      "title": "Deep Learning",
+      "credit_hours": 3,
+      "recommended_semester": 7,
+      "department": "Department of Computer Science and Information Technology",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "AI310"
+      ],
+      "subjects": [
+        "Deep Learning",
+        "Machine Learning"
+      ],
+      "category": "Elective"
+    },
+    {
+      "code": "AI314",
+      "title": "Natural Language Processing",
+      "credit_hours": 3,
+      "recommended_semester": 7,
+      "department": "Department of Computer Science and Information Technology",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "AI312"
+      ],
+      "subjects": [
+        "Natural Language Processing",
+        "Artificial Intelligence"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "AI313",
+      "title": "Computer Vision",
+      "credit_hours": 3,
+      "recommended_semester": 7,
+      "department": "Department of Computer Science and Information Technology",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "AI312",
+        "MTH210"
+      ],
+      "subjects": [
+        "Computer Vision",
+        "Artificial Intelligence"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "AI325",
+      "title": "Knowledge Based Systems",
+      "credit_hours": 3,
+      "recommended_semester": 7,
+      "department": "Department of Computer Science and Information Technology",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "AI311"
+      ],
+      "subjects": [
+        "Knowledge Systems",
+        "Artificial Intelligence"
+      ],
+      "category": "Elective"
+    },
+    {
+      "code": "CS410",
+      "title": "Parallel and Distributed Computing",
+      "credit_hours": 3,
+      "recommended_semester": 7,
+      "department": "Department of Computer Science and Information Technology",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "CS202",
+        "CS302"
+      ],
+      "subjects": [
+        "Systems"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "CS400",
+      "title": "Final Year Project I",
+      "credit_hours": 3,
+      "recommended_semester": 7,
+      "department": "Department of Computer Science and Information Technology",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "SE301"
+      ],
+      "subjects": [
+        "Software Engineering",
+        "Artificial Intelligence"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "CS401",
+      "title": "Final Year Project II",
+      "credit_hours": 3,
+      "recommended_semester": 8,
+      "department": "Department of Computer Science and Information Technology",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "CS400"
+      ],
+      "subjects": [
+        "Software Engineering",
+        "Artificial Intelligence"
+      ],
+      "category": "Core"
+    }
+  ],
+  "students": [
+    {
+      "student_id": "HU-BSAI-2026-001",
+      "name": "Ayesha Khan",
+      "current_semester": 1,
+      "completed_courses": [],
+      "interests": [
+        "Artificial Intelligence"
+      ],
+      "scenario": "Fresh HU student."
+    },
+    {
+      "student_id": "HU-BSAI-2024-017",
+      "name": "Ali Raza",
+      "current_semester": 5,
+      "completed_courses": [
+        "CS100",
+        "MTH101",
+        "CS102",
+        "CS201",
+        "MTH210",
+        "CS200",
+        "CS211",
+        "STAT202",
+        "CS210",
+        "CS202",
+        "SE300",
+        "CS312"
+      ],
+      "interests": [
+        "Machine Learning",
+        "Knowledge Systems"
+      ],
+      "scenario": "HU semesters 1-4 complete; AI322 Deep Learning shows the 7-edge chain."
+    },
+    {
+      "student_id": "HU-BSAI-2023-042",
+      "name": "Bilal Ahmed",
+      "current_semester": 6,
+      "completed_courses": [
+        "CS100",
+        "MTH101",
+        "CS102",
+        "AI312"
+      ],
+      "interests": [
+        "Deep Learning"
+      ],
+      "scenario": "Broken record: AI312 done without its chain."
+    }
+  ],
+  "subjects": [
+    "Algorithms",
+    "Artificial Intelligence",
+    "Computer Vision",
+    "Databases",
+    "Deep Learning",
+    "Knowledge Systems",
+    "Machine Learning",
+    "Mathematics",
+    "Natural Language Processing",
+    "Programming",
+    "Security",
+    "Software Engineering",
+    "Systems"
+  ]
+}

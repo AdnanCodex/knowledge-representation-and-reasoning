@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart University Course Advisor (KRR) — Demo</title>
+<meta name="description" content="Simple KRR course advisor: live knowledge graph you can extend with CRUD, eligibility reasoning, proofs and RDF triples. By Muhammad Adnan.">
+<style>
+:root{--bg:#f3f6fb;--card:#ffffff;--line:#d7e0ec;--ink:#16233a;--muted:#5b6f89;--navy:#123a6d;--teal:#0e8f88;--gold:#c98a12;--green:#1d8a4e;--blue:#2563eb;--amber:#b97a0e;--red:#d64545;--radius:14px}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 14px}
+header{background:var(--navy);color:#fff;padding:20px 0 16px}
+h1{margin:0 0 4px;font-size:clamp(22px,3.6vw,32px)}
+header p{margin:0;color:#cfe0f2;max-width:920px;line-height:1.5;font-size:15px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.badge{border:1px solid #ffffff55;border-radius:999px;padding:2px 10px;font-size:12px;color:#eaf2ff}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.step{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600}
+.step b{color:var(--teal)}
+.layout{display:grid;grid-template-columns:360px 1fr;gap:14px;align-items:start;padding-bottom:26px}
+.layout>div{min-width:0}
+.card{min-width:0}
+@media(max-width:940px){.layout{display:flex;flex-direction:column}.layout>div{display:contents}.c-profile{order:1}.c-graph{order:2}.c-editor{order:3}.c-proof{order:4}.c-kb{order:5}.c-advice{order:6}}
+details:not([open]) .checks{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px;box-shadow:0 2px 10px #16233a0d}
+h2{margin:0 0 6px;font-size:18px}
+h3{margin:14px 0 8px;font-size:15px}
+.hint{font-size:13px;color:var(--muted);line-height:1.55;margin:0 0 10px}
+label{font-size:13px;color:var(--muted);display:block;margin:8px 0 4px}
+input[type=text],input[type=number],select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:9px;padding:10px 14px;font-weight:700;font-size:14px}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.danger{background:var(--red)}
+.btn.small{padding:7px 11px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:40px;height:40px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:18px}
+.stepper .val{flex:1;text-align:center;font-weight:700}
+details{border:1px solid var(--line);border-radius:9px;margin-bottom:7px}
+summary{padding:8px 11px;cursor:pointer;font-weight:600;font-size:13.5px}
+.checks{display:grid;grid-template-columns:1fr;gap:2px;padding:2px 11px 10px}
+.checks label{display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:13.5px;margin:0;padding:4px 0}
+.checks input{width:17px;height:17px;margin-top:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 11px;font-size:13px}
+.chip.on{background:var(--gold);color:#fff;border-color:transparent;font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+.metric{border:1px solid var(--line);border-radius:11px;padding:9px;text-align:center;background:#fbfdff}
+.metric b{display:block;font-size:22px}
+.metric span{font-size:11.5px;color:var(--muted)}
+.rec{border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:11px;padding:11px;margin-bottom:9px}
+.rec.blocked{border-left-color:var(--amber)}
+.rec h3{margin:0 0 4px;font-size:15px}
+.rec ul{margin:6px 0 0;padding-left:17px;font-size:13.5px;line-height:1.55}
+.small{font-size:13px;color:var(--muted);line-height:1.55}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+.p-eligible{background:#e3edff;color:var(--blue)}
+.p-blocked{background:#fdf0d5;color:var(--amber)}
+.p-completed{background:#e2f5e9;color:var(--green)}
+.alert{border-radius:10px;padding:10px 12px;margin-bottom:9px;font-size:13.5px;line-height:1.5}
+.alert-red{background:#fdecec;border:1px solid #f3b8b8;color:#8c2727}
+.alert-green{background:#e9f8ef;border:1px solid #a9dfc0;color:#14532d}
+.alert-blue{background:#eaf1fe;border:1px solid #bcd2f7;color:#1e3a6e}
+.graphwrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px;background:#fbfdff;padding:6px}
+.gnode{cursor:pointer}
+.gnode rect{transition:all .15s}
+.gnode:hover rect{stroke:#16233a;stroke-width:1.6}
+.gnode.sel rect{stroke:#16233a;stroke-width:2.4}
+.gnode.dim{opacity:.25}
+.gedge{transition:opacity .15s}
+.gedge.dim{opacity:.08}
+.gedge.hot{stroke:var(--teal);stroke-width:2.6;stroke-dasharray:6 4;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-10}}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:8px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.kbstats{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.kbstat{background:#eef4fb;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:560px){.formgrid{grid-template-columns:1fr}}
+.prereqbox{border:1px solid var(--line);border-radius:9px;padding:8px 11px;max-height:190px;overflow:auto}
+.errors{background:#fdecec;border:1px solid #f3b8b8;border-radius:9px;padding:9px 12px;font-size:13px;color:#8c2727;margin:8px 0}
+.errors li{margin:2px 0}
+.triples{font-family:Consolas,Menlo,monospace;font-size:12px;background:#0f1e33;color:#dcebf7;border-radius:9px;padding:11px 13px;line-height:1.7;overflow-x:auto;white-space:nowrap}
+.proof{font-family:Consolas,Menlo,monospace;font-size:12.5px;line-height:1.7;overflow-x:auto;white-space:nowrap}
+.pnode{opacity:0;transform:translateX(-5px);transition:all .2s}
+.pnode.show{opacity:1;transform:translateX(0)}
+.pass{color:var(--green);font-weight:700}.fail{color:var(--red);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{border-bottom:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top}
+.tablewrap{overflow-x:auto}
+.sim{background:#fdf0d5;border:1px solid #e8c97a;color:#7a5205;border-radius:999px;padding:3px 9px;font-size:12px;margin:2px 3px 2px 0}
+.toast{position:fixed;top:14px;right:14px;z-index:9;background:var(--navy);color:#fff;border-radius:11px;padding:11px 14px;font-size:13.5px;box-shadow:0 12px 28px #0004;opacity:0;transform:translateY(-8px);transition:all .25s;pointer-events:none;max-width:360px}
+.toast.show{opacity:1;transform:translateY(0)}
+footer{padding:16px 14px 26px;text-align:center;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<header><div class="wrap">
+<h1>🎓 Smart University Course Advisor</h1>
+<p>A Knowledge Representation and Reasoning (KRR) advisor. Set your profile, watch the knowledge graph reason live, and extend the graph yourself — add, edit, or delete courses and prerequisite links. Every verdict is proved from facts and rules, never guessed.</p>
+<div class="badges"><span class="badge">Knowledge Graph</span><span class="badge">OWL Ontology</span><span class="badge">RDF Triples</span><span class="badge">SWI-Prolog Rules</span><span class="badge">Forward + Backward Chaining</span><span class="badge">Explainable</span></div>
+</div></header>
+<main><div class="wrap">
+<div class="steps"><span class="step"><b>1</b> Your profile</span><span class="step"><b>2</b> Knowledge graph — click, add, edit</span><span class="step"><b>3</b> Advice + proof</span></div>
+<div class="layout">
+<div>
+  <div class="card c-profile">
+    <h2>1 · Your Profile</h2>
+    <p class="hint">Pick a sample student or build your own. Advice updates instantly.</p>
+    <label for="scenario">Sample student</label>
+    <select id="scenario"></select>
+    <div class="formgrid">
+      <div><label for="name">Name</label><input type="text" id="name"></div>
+      <div><label for="sid">Student ID</label><input type="text" id="sid"></div>
+    </div>
+    <label>Current semester</label>
+    <div class="stepper"><button id="semMinus">−</button><div class="val" id="semVal">Semester 1</div><button id="semPlus">+</button></div>
+    <h3>Completed courses <span class="small" id="doneCount"></span></h3>
+    <div id="completedBox"></div>
+    <h3>Interested subjects</h3>
+    <div class="chips" id="interestBox"></div>
+  </div>
+  <div class="card c-advice">
+    <h2>3 · Advice</h2>
+    <div id="advice"></div>
+  </div>
+</div>
+<div>
+  <div class="card c-graph">
+    <h2>2 · Knowledge Graph</h2>
+    <p class="hint">Every course and prerequisite link in the knowledge base. <b>Click a course</b> to inspect it, see its prerequisite path, and edit it below. Add a course and the graph extends immediately.</p>
+    <div class="legend"><span><span class="dot" style="background:#1d8a4e"></span>Completed</span><span><span class="dot" style="background:#2563eb"></span>Eligible (rank shown)</span><span><span class="dot" style="background:#b97a0e"></span>Blocked</span><span>Arrow: prerequisite → course</span></div>
+    <div class="kbstats" id="kbStats"></div>
+    <div class="graphwrap" id="graphBox"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="addCourseBtn">＋ Add a course</button>
+      <button class="btn ghost" id="exportBtn">Export knowledge base (CSV)</button>
+      <button class="btn ghost" id="resetBtn">Reset to sample curriculum</button>
+    </div>
+  </div>
+  <div class="card c-editor" id="editorCard">
+    <h2>Course Editor <span class="small">(create · read · update · delete)</span></h2>
+    <div id="editor"></div>
+  </div>
+  <div class="card c-proof">
+    <h2>Backward-Chaining Proof</h2>
+    <p class="hint">Ask the engine to prove one goal: <i>eligible(course)</i>. Failed leaves are exactly the missing prerequisites.</p>
+    <label for="goal">Goal course</label>
+    <select id="goal"></select>
+    <div class="row" style="margin-top:10px"><button class="btn" id="playProof">▶ Play proof</button><button class="btn ghost" id="showProof">Show full proof</button></div>
+    <div id="proof" style="margin-top:12px"></div>
+  </div>
+  <div class="card c-kb">
+    <h2>Knowledge Base Table</h2>
+    <div class="tablewrap" id="kbTable"></div>
+  </div>
+</div>
+</div>
+</div></main>
+<footer>Smart University Course Advisor (KRR-Based) — Muhammad Adnan · BS Artificial Intelligence, Hazara University · Sample curriculum; edits live in this browser session only — export the CSV to keep them.</footer>
+<script>
+const DATA = {"courses": [{"code": "CS101", "title": "Programming Fundamentals", "credit_hours": 3, "recommended_semester": 1, "department": "Department of Computer Science", "programs": ["BS Artificial Intelligence", "BS Computer Science"], "prerequisites": [], "subjects": ["Programming", "Software Engineering"], "category": "Core"}, {"code": "CS102", "title": "Introduction to Computing", "credit_hours": 2, "recommended_semester": 1, "department": "Department of Computer Science", "programs": ["BS Artificial Intelligence", "BS Computer Science"], "prerequisites": [], "subjects": ["Computing Fundamentals", "Programming"], "category": "Core"}, {"code": "MTH101", "title": "Calculus I", "credit_hours": 3, "recommended_semester": 1, "department": "Department of Mathematics", "programs": ["BS Artificial Intelligence", "BS Computer Science"], "prerequisites": [], "subjects": ["Mathematics"], "category": "Core"}, {"code": "CS201", "title": "Object-Oriented Programming", "credit_hours": 3, "recommended_semester": 2, "department": "Department of Computer Science", "programs": ["BS Artificial Intelligence", "BS Computer Science"], "prerequisites": ["CS101"], "subjects": ["Programming", "Software Engineering"], "category": "Core"}, {"code": "MTH201", "title": "Linear Algebra", "credit_hours": 3, "recommended_semester": 2, "department": "Department of Mathematics", "programs": ["BS Artificial Intelligence", "BS Computer Science"], "prerequisites": ["MTH101"], "subjects": ["Mathematics", "Machine Learning"], "category": "Core"}, {"code": "CS202", "title": "Discrete Structures", "credit_hours": 3, "recommended_semester": 2, "department": "Department of Computer Science", "programs": ["BS Artificial Intelligence", "BS Computer Science"], "prerequisites": ["MTH101"], "subjects": ["Mathematics", "Algorithms"], "category": "Core"}, {"code": "CS301", "title": "Data Structures and Algorithms", "credit_hours": 3, "recommended_semester": 3, "department": "Department of Computer Science", "programs": ["BS Artificial Intelligence", "BS Computer Science"], "prerequisites": ["CS201", "CS202"], "subjects": ["Algorithms", "Programming"], "category": "Core"}, {"code": "MTH301", "title": "Probability and Statistics", "credit_hours": 3, "recommended_semester": 3, "department": "Department of Mathematics", "programs": ["BS Artificial Intelligence", "BS Computer Science"], "prerequisites": ["MTH101"], "subjects": ["Mathematics", "Data Science"], "category": "Core"}, {"code": "CS302", "title": "Database Systems", "credit_hours": 3, "recommended_semester": 3, "department": "Department of Computer Science", "programs": ["BS Artificial Intelligence", "BS Computer Science"], "prerequisites": ["CS201"], "subjects": ["Databases", "Data Science"], "category": "Core"}, {"code": "CS303", "title": "Computer Networks", "credit_hours": 3, "recommended_semester": 4, "department": "Department of Computer Science", "programs": ["BS Artificial Intelligence", "BS Computer Science"], "prerequisites": ["CS301"], "subjects": ["Networks", "Cybersecurity"], "category": "Core"}, {"code": "CS401", "title": "Operating Systems", "credit_hours": 3, "recommended_semester": 4, "department": "Department of Computer Science", "programs": ["BS Artificial Intelligence", "BS Computer Science"], "prerequisites": ["CS301"], "subjects": ["Operating Systems", "Software Engineering"], "category": "Core"}, {"code": "CS402", "title": "Theory of Automata", "credit_hours": 3, "recommended_semester": 4, "department": "Department of Computer Science", "programs": ["BS Artificial Intelligence", "BS Computer Science"], "prerequisites": ["CS202"], "subjects": ["Algorithms", "Artificial Intelligence"], "category": "Core"}, {"code": "CS403", "title": "Software Engineering", "credit_hours": 3, "recommended_semester": 4, "department": "Department of Computer Science", "programs": ["BS Artificial Intelligence", "BS Computer Science"], "prerequisites": ["CS201", "CS302"], "subjects": ["Software Engineering"], "category": "Core"}, {"code": "CS501", "title": "Artificial Intelligence", "credit_hours": 3, "recommended_semester": 5, "department": "Department of Artificial Intelligence", "programs": ["BS Artificial Intelligence", "BS Computer Science"], "prerequisites": ["CS301", "MTH301"], "subjects": ["Artificial Intelligence", "Machine Learning"], "category": "Core"}, {"code": "CS502", "title": "Machine Learning", "credit_hours": 3, "recommended_semester": 5, "department": "Department of Artificial Intelligence", "programs": ["BS Artificial Intelligence", "BS Computer Science"], "prerequisites": ["CS501", "MTH201", "MTH301"], "subjects": ["Machine Learning", "Data Science", "Artificial Intelligence"], "category": "Core"}, {"code": "CS503", "title": "Data Mining", "credit_hours": 3, "recommended_semester": 5, "department": "Department of Artificial Intelligence", "programs": ["BS Artificial Intelligence"], "prerequisites": ["CS302", "MTH301"], "subjects": ["Data Science", "Machine Learning"], "category": "Elective"}, {"code": "CS601", "title": "Deep Learning", "credit_hours": 3, "recommended_semester": 6, "department": "Department of Artificial Intelligence", "programs": ["BS Artificial Intelligence"], "prerequisites": ["CS502"], "subjects": ["Deep Learning", "Machine Learning", "Artificial Intelligence"], "category": "Core"}, {"code": "CS602", "title": "Natural Language Processing", "credit_hours": 3, "recommended_semester": 6, "department": "Department of Artificial Intelligence", "programs": ["BS Artificial Intelligence"], "prerequisites": ["CS502", "CS402"], "subjects": ["Natural Language Processing", "Artificial Intelligence"], "category": "Elective"}, {"code": "CS603", "title": "Computer Vision", "credit_hours": 3, "recommended_semester": 6, "department": "Department of Artificial Intelligence", "programs": ["BS Artificial Intelligence"], "prerequisites": ["CS502", "MTH201"], "subjects": ["Computer Vision", "Artificial Intelligence"], "category": "Elective"}, {"code": "CS604", "title": "Knowledge Representation and Reasoning", "credit_hours": 3, "recommended_semester": 6, "department": "Department of Artificial Intelligence", "programs": ["BS Artificial Intelligence"], "prerequisites": ["CS501", "CS402"], "subjects": ["Knowledge Representation", "Artificial Intelligence"], "category": "Core"}, {"code": "CS701", "title": "Generative AI", "credit_hours": 3, "recommended_semester": 7, "department": "Department of Artificial Intelligence", "programs": ["BS Artificial Intelligence"], "prerequisites": ["CS601"], "subjects": ["Generative AI", "Deep Learning"], "category": "Elective"}, {"code": "CS702", "title": "Reinforcement Learning", "credit_hours": 3, "recommended_semester": 7, "department": "Department of Artificial Intelligence", "programs": ["BS Artificial Intelligence"], "prerequisites": ["CS502", "MTH301"], "subjects": ["Reinforcement Learning", "Machine Learning"], "category": "Elective"}, {"code": "CS703", "title": "Big Data Analytics", "credit_hours": 3, "recommended_semester": 7, "department": "Department of Artificial Intelligence", "programs": ["BS Artificial Intelligence"], "prerequisites": ["CS503", "CS302"], "subjects": ["Data Science", "Big Data"], "category": "Elective"}, {"code": "CS704", "title": "Cyber Security", "credit_hours": 3, "recommended_semester": 7, "department": "Department of Computer Science", "programs": ["BS Artificial Intelligence", "BS Computer Science"], "prerequisites": ["CS401", "CS303"], "subjects": ["Cybersecurity", "Networks"], "category": "Elective"}, {"code": "CS801", "title": "AI Agents and Intelligent Systems", "credit_hours": 3, "recommended_semester": 8, "department": "Department of Artificial Intelligence", "programs": ["BS Artificial Intelligence"], "prerequisites": ["CS604", "CS601"], "subjects": ["AI Agents", "Generative AI", "Artificial Intelligence"], "category": "Elective"}, {"code": "CS802", "title": "Final Year Project", "credit_hours": 6, "recommended_semester": 8, "department": "Department of Artificial Intelligence", "programs": ["BS Artificial Intelligence", "BS Computer Science"], "prerequisites": ["CS403", "CS501"], "subjects": ["Software Engineering", "Artificial Intelligence"], "category": "Core"}, {"code": "CS803", "title": "Robotics", "credit_hours": 3, "recommended_semester": 8, "department": "Department of Artificial Intelligence", "programs": ["BS Artificial Intelligence"], "prerequisites": ["CS501", "MTH201"], "subjects": ["Robotics", "Artificial Intelligence"], "category": "Elective"}], "students": [{"completed_courses": [], "current_semester": 1, "interests": ["Artificial Intelligence"], "name": "Ayesha Khan", "scenario": "Fresh student: nothing completed yet. Only no-prerequisite courses are eligible.", "student_id": "BSAI-2026-001"}, {"completed_courses": ["CS101", "CS102", "MTH101", "CS201", "MTH201", "CS202", "CS301", "MTH301", "CS302"], "current_semester": 4, "interests": ["Machine Learning", "Data Science"], "name": "Ali Raza", "scenario": "Mid-program AI-track student: semesters 1-3 complete. Machine Learning is blocked by CS501; Deep Learning shows transitive missing prerequisites.", "student_id": "BSAI-2024-017"}, {"completed_courses": ["CS101", "MTH101", "CS201", "CS502"], "current_semester": 5, "interests": ["Deep Learning"], "name": "Bilal Ahmed", "scenario": "Broken completion record: CS502 is marked completed although its prerequisites CS501, MTH201 and MTH301 are missing. The system must warn, not silently trust the record.", "student_id": "BSAI-2023-042"}, {"completed_courses": ["CS101", "CS102", "MTH101"], "current_semester": 8, "interests": ["Generative AI"], "name": "Fatima Noor", "scenario": "Unreachable interest: Generative AI needs a 6-semester prerequisite chain but only semester 8 remains.", "student_id": "BSAI-2022-009"}, {"completed_courses": ["CS101", "CS102", "MTH101", "CS201", "MTH201", "CS202", "CS301", "MTH301", "CS302", "CS303", "CS401", "CS402", "CS403", "CS501", "CS502", "CS503", "CS601", "CS602", "CS603", "CS604", "CS701", "CS702", "CS703", "CS704"], "current_semester": 8, "interests": ["AI Agents", "Robotics"], "name": "Hassan Tariq", "scenario": "Final-semester student: semesters 1-7 complete. Only CS801, CS802 and CS803 remain, and all three are eligible.", "student_id": "BSAI-2022-003"}], "subjects": ["AI Agents", "Algorithms", "Artificial Intelligence", "Big Data", "Computer Vision", "Computing Fundamentals", "Cybersecurity", "Data Science", "Databases", "Deep Learning", "Generative AI", "Knowledge Representation", "Machine Learning", "Mathematics", "Natural Language Processing", "Networks", "Operating Systems", "Programming", "Reinforcement Learning", "Robotics", "Software Engineering"]};
+"use strict";
+/* Smart University Course Advisor — browser reasoning engine.
+   Mirrors the Python/Prolog rules clause for clause:
+   R1 transitive closure, R2 missing, R3 eligible/blocked,
+   R4 interest match, R5 semester fit, R6 unlock value,
+   R7 conflicts, R8 ranking. Pure functions; tested under Node
+   (demo/test_advisor.js) against the Python engine's results. */
+
+function buildIndex(courses) {
+  const byCode = {};
+  for (const c of courses) byCode[c.code] = c;
+  return byCode;
+}
+
+function requiresTransitive(byCode, code) {
+  const seen = new Set();
+  const stack = [...byCode[code].prerequisites];
+  while (stack.length) {
+    const cur = stack.pop();
+    if (seen.has(cur) || !byCode[cur]) continue;
+    seen.add(cur);
+    stack.push(...byCode[cur].prerequisites);
+  }
+  return seen;
+}
+
+function unlockValue(byCode, code) {
+  const reverse = {};
+  for (const c of Object.values(byCode)) {
+    for (const p of c.prerequisites) {
+      (reverse[p] = reverse[p] || new Set()).add(c.code);
+    }
+  }
+  const seen = new Set();
+  const stack = [...(reverse[code] || [])];
+  while (stack.length) {
+    const cur = stack.pop();
+    if (seen.has(cur)) continue;
+    seen.add(cur);
+    stack.push(...(reverse[cur] || []));
+  }
+  return seen.size;
+}
+
+function longestIncompleteChain(byCode, code, completed) {
+  if (completed.has(code)) return 0;
+  const memo = {};
+  function chain(cur, visiting) {
+    if (completed.has(cur)) return 0;
+    if (memo[cur] !== undefined) return memo[cur];
+    if (visiting.has(cur)) return 0;
+    const next = new Set(visiting); next.add(cur);
+    let best = 0;
+    for (const p of byCode[cur].prerequisites) {
+      if (byCode[p]) best = Math.max(best, chain(p, next));
+    }
+    memo[cur] = best + 1;
+    return memo[cur];
+  }
+  return chain(code, new Set());
+}
+
+function findCycles(byCode) {
+  const cycles = [];
+  const state = {};
+  const stack = [];
+  function visit(code) {
+    state[code] = 1; stack.push(code);
+    for (const p of byCode[code].prerequisites) {
+      if (!byCode[p]) continue;
+      if (state[p] === 1) cycles.push([...stack.slice(stack.indexOf(p)), p]);
+      else if (!state[p]) visit(p);
+    }
+    stack.pop(); state[code] = 2;
+  }
+  for (const code of Object.keys(byCode)) if (!state[code]) visit(code);
+  return cycles;
+}
+
+function missingFor(byCode, completed, code) {
+  const direct = byCode[code].prerequisites.filter(p => !completed.has(p));
+  const all = requiresTransitive(byCode, code);
+  const transitive = [...all]
+    .filter(p => !completed.has(p) && !direct.includes(p)).sort();
+  return { direct, transitive, all: [...direct, ...transitive] };
+}
+
+function advise(courses, profile) {
+  const byCode = buildIndex(courses);
+  const completed = new Set(profile.completed_courses);
+  const interests = new Set(profile.interests);
+  const trace = [];
+  const requires = {}, missing = {}, eligibleSet = new Set(), blockedSet = new Set();
+  const interestMatches = {}, semesterOk = {}, unlocks = {}, earliest = {};
+
+  for (const c of courses) {
+    requires[c.code] = requiresTransitive(byCode, c.code);
+    for (const p of requires[c.code]) {
+      trace.push({ rule: "R1 requires_transitive", conclusion: `requires_transitive(${c.code}, ${p})` });
+    }
+  }
+  for (const c of courses) {
+    const m = [...requires[c.code]].filter(p => !completed.has(p));
+    missing[c.code] = m;
+    for (const p of m) trace.push({ rule: "R2 missing_prerequisite", conclusion: `missing_prerequisite(${c.code}, ${p})` });
+    if (!completed.has(c.code)) {
+      if (m.length === 0) { eligibleSet.add(c.code); trace.push({ rule: "R3 eligible", conclusion: `eligible(${c.code})` }); }
+      else { blockedSet.add(c.code); trace.push({ rule: "R3 blocked", conclusion: `blocked(${c.code})` }); }
+    }
+    interestMatches[c.code] = c.subjects.filter(s => interests.has(s));
+    for (const s of interestMatches[c.code]) trace.push({ rule: "R4 interest_match", conclusion: `interest_match(${c.code}, ${s})` });
+    semesterOk[c.code] = c.recommended_semester <= profile.current_semester + 1;
+    unlocks[c.code] = unlockValue(byCode, c.code);
+    const chainLen = longestIncompleteChain(byCode, c.code, completed);
+    earliest[c.code] = chainLen === 0 ? profile.current_semester : profile.current_semester + chainLen - 1;
+  }
+
+  const ranked = [...eligibleSet].sort((a, b) => {
+    const ca = byCode[a], cb = byCode[b];
+    return (-interestMatches[a].length + interestMatches[b].length)
+      || ((semesterOk[a] ? 0 : 1) - (semesterOk[b] ? 0 : 1))
+      || (-unlocks[a] + unlocks[b])
+      || (ca.credit_hours - cb.credit_hours)
+      || (ca.recommended_semester - cb.recommended_semester)
+      || a.localeCompare(b);
+  });
+  ranked.forEach((code, i) => trace.push({ rule: "R8 ranking", conclusion: `rank(${code}, ${i + 1})` }));
+  const rankOf = {}; ranked.forEach((code, i) => { rankOf[code] = i + 1; });
+
+  const conflicts = [];
+  for (const cycle of findCycles(byCode)) {
+    conflicts.push({ kind: "circular_prerequisite", course_code: cycle[0],
+      message: `Circular prerequisite chain in the knowledge base: ${cycle.join(" -> ")}.` });
+  }
+  for (const code of [...completed].sort()) {
+    if (!byCode[code]) continue;
+    const broken = [...requires[code]].filter(p => !completed.has(p)).sort();
+    if (broken.length) {
+      conflicts.push({ kind: "broken_completion_record", course_code: code,
+        message: `${code} is marked completed, but its prerequisites ${broken.join(", ")} are not completed. Verify the completion record.`,
+        related: broken });
+    }
+  }
+  for (const code of Object.keys(interestMatches).sort()) {
+    if (!interestMatches[code].length || completed.has(code)) continue;
+    if (earliest[code] > 8) {
+      conflicts.push({ kind: "unreachable_interest", course_code: code,
+        message: `${code} matches the student's interests but its prerequisite chain needs until semester ${earliest[code]}, beyond the 8-semester program.`,
+        related: missing[code] });
+    }
+  }
+
+  function reasonsFor(code, status) {
+    const c = byCode[code];
+    const names = codes => codes.map(x => `${x} ${byCode[x] ? byCode[x].title : ""}`.trim()).join(", ");
+    const reasons = [];
+    if (status === "completed") {
+      reasons.push(`${c.code} ${c.title} is already completed, so it is not recommended again (rule R3).`);
+      return reasons;
+    }
+    const mf = missingFor(byCode, completed, code);
+    if (status === "eligible") {
+      reasons.push(c.prerequisites.length
+        ? `Eligible: every prerequisite is completed — ${names([...c.prerequisites].sort())} (rule R3).`
+        : "Eligible: this course has no prerequisites (rule R3).");
+      if (interestMatches[code].length) reasons.push(`Interest match: covers ${interestMatches[code].join(", ")} (rule R4).`);
+      reasons.push(semesterOk[code]
+        ? `Semester-appropriate: recommended for semester ${c.recommended_semester} (rule R5).`
+        : `Ahead of schedule: recommended for semester ${c.recommended_semester}; allowed but ranked lower (rule R5).`);
+      reasons.push(`Unlock value: completing it opens ${unlocks[code]} later course(s) (rule R6).`);
+      reasons.push(`Ranked #${rankOf[code]} among eligible courses (rule R8).`);
+    } else {
+      if (mf.direct.length) reasons.push(`Not eligible: missing direct prerequisite(s) ${names(mf.direct)} (rule R2).`);
+      if (mf.transitive.length) reasons.push(`Also missing indirect prerequisite(s) ${names(mf.transitive)} via the transitive closure (rule R1).`);
+      reasons.push(`Earliest reachable in semester ${earliest[code]} if the missing chain is taken one course per semester.`);
+      if (interestMatches[code].length) reasons.push(`Matches the student's interests (${interestMatches[code].join(", ")}), so the chain is worthwhile (rule R4).`);
+    }
+    return reasons;
+  }
+
+  const eligible = [], blocked = [], completedList = [];
+  for (const c of courses) {
+    const status = completed.has(c.code) ? "completed" : (eligibleSet.has(c.code) ? "eligible" : "blocked");
+    const mf = missingFor(byCode, completed, c.code);
+    const advice = {
+      course: c, status,
+      missing_direct: status === "completed" ? [] : mf.direct,
+      missing_transitive: status === "completed" ? [] : mf.transitive,
+      missing_all: status === "completed" ? [] : mf.all,
+      interest_matches: interestMatches[c.code],
+      semester_appropriate: semesterOk[c.code],
+      unlock_value: unlocks[c.code],
+      rank: rankOf[c.code] || null,
+      earliest_semester: earliest[c.code],
+      reasons: reasonsFor(c.code, status),
+    };
+    if (status === "eligible") eligible.push(advice);
+    else if (status === "blocked") blocked.push(advice);
+    else completedList.push(advice);
+  }
+  eligible.sort((a, b) => a.rank - b.rank);
+  blocked.sort((a, b) => (-a.interest_matches.length + b.interest_matches.length)
+    || (a.earliest_semester - b.earliest_semester) || a.course.code.localeCompare(b.course.code));
+
+  const suggested = []; let credits = 0;
+  for (const a of eligible) {
+    if (credits + a.course.credit_hours <= 18) { suggested.push(a); credits += a.course.credit_hours; }
+  }
+  return { profile, eligible, blocked, completed: completedList, conflicts, trace,
+           suggested_load: suggested, suggested_credits: credits };
+}
+
+function proveEligible(courses, profile, code) {
+  const byCode = buildIndex(courses);
+  const completed = new Set(profile.completed_courses);
+  function provePrereq(cur, visiting) {
+    const c = byCode[cur];
+    const isDone = completed.has(cur);
+    const node = { goal: `completed(${cur})`, success: isDone,
+      detail: isDone ? `${c.code} ${c.title} is in the completed courses`
+                     : `${c.code} ${c.title} is NOT completed — missing prerequisite`,
+      children: [] };
+    if (visiting.has(cur)) { node.success = false; node.detail += " (cycle guard)"; return node; }
+    const next = new Set(visiting); next.add(cur);
+    for (const p of c.prerequisites) if (byCode[p]) node.children.push(provePrereq(p, next));
+    if (node.children.length && !node.children.every(ch => ch.success)) {
+      node.success = false;
+      if (isDone) node.detail = `${c.code} ${c.title} is marked completed, but its own prerequisites below are missing (broken record), so the transitive requirement is not satisfied`;
+    }
+    return node;
+  }
+  const course = byCode[code];
+  const root = { goal: `eligible(${code}) — ${course.code} ${course.title}`, success: true, detail: "", children: [] };
+  root.children.push({ goal: `not completed(${code})`, success: !completed.has(code),
+    detail: completed.has(code) ? "already completed" : "not yet completed", children: [] });
+  if (!course.prerequisites.length) {
+    root.children.push({ goal: `prerequisites of ${code}`, success: true, detail: "course has no prerequisites", children: [] });
+  }
+  for (const p of course.prerequisites) if (byCode[p]) root.children.push(provePrereq(p, new Set([code])));
+  root.success = root.children.every(ch => ch.success);
+  root.detail = root.success ? "all prerequisites satisfied" : "proof failed; failed leaves are the missing prerequisites";
+  return root;
+}
+
+/* ---------------- Knowledge-base CRUD (v3) ----------------
+   Pure helpers for editing the KB in the demo: add / update / delete
+   courses and prerequisite edges. Every helper validates first and
+   returns { ok, courses?, errors[] } without mutating its input.
+   The cycle guard keeps the prerequisite graph acyclic, so the
+   reasoning rules above always run on a consistent knowledge base. */
+
+function ancestorsOf(courses, code) {
+  const byCode = {}; courses.forEach(c => byCode[c.code] = c);
+  const seen = new Set(), stack = [...(byCode[code] ? byCode[code].prerequisites : [])];
+  while (stack.length) {
+    const cur = stack.pop();
+    if (seen.has(cur) || !byCode[cur]) continue;
+    seen.add(cur); stack.push(...byCode[cur].prerequisites);
+  }
+  return seen;
+}
+
+function wouldCreateCycle(courses, courseCode, prereqCode) {
+  if (courseCode === prereqCode) return true;
+  return ancestorsOf(courses, prereqCode).has(courseCode);
+}
+
+function validateCourseInput(courses, input, editingCode) {
+  const errors = [];
+  const code = String(input.code || "").trim().toUpperCase();
+  if (!/^[A-Z]{2,4}\d{3}$/.test(code)) errors.push("Course code must look like CS601 or AI311 (2-4 letters + 3 digits).");
+  if (code !== editingCode && courses.some(c => c.code === code)) errors.push(`Course code ${code} already exists in the knowledge base.`);
+  if (!String(input.title || "").trim()) errors.push("Course title is required.");
+  const cr = Number(input.credit_hours);
+  if (!Number.isInteger(cr) || cr < 1 || cr > 6) errors.push("Credit hours must be a whole number between 1 and 6.");
+  const sem = Number(input.recommended_semester);
+  if (!Number.isInteger(sem) || sem < 1 || sem > 8) errors.push("Recommended semester must be between 1 and 8.");
+  const known = new Set(courses.map(c => c.code));
+  for (const p of input.prerequisites || []) {
+    if (p === code) errors.push("A course cannot be its own prerequisite.");
+    else if (!known.has(p)) errors.push(`Prerequisite ${p} does not exist in the knowledge base.`);
+    else if (wouldCreateCycle(courses.filter(c => c.code !== code), code, p) ||
+             ancestorsOf(courses, p).has(code)) {
+      errors.push(`Adding ${p} as a prerequisite of ${code} would create a prerequisite cycle (${code} is already required, directly or indirectly, before ${p}). The knowledge base must stay acyclic.`);
+    }
+  }
+  return errors;
+}
+
+function normaliseCourse(input) {
+  return {
+    code: String(input.code).trim().toUpperCase(),
+    title: String(input.title).trim(),
+    credit_hours: Number(input.credit_hours),
+    recommended_semester: Number(input.recommended_semester),
+    department: String(input.department || "Computer Science").trim() || "Computer Science",
+    programs: input.programs && input.programs.length ? input.programs : ["BS Artificial Intelligence"],
+    prerequisites: [...new Set((input.prerequisites || []).map(p => String(p).trim().toUpperCase()))],
+    subjects: [...new Set((input.subjects || []).map(s => String(s).trim()).filter(Boolean))],
+    category: input.category === "Elective" ? "Elective" : "Core",
+  };
+}
+
+function addCourse(courses, input) {
+  const errors = validateCourseInput(courses, input, null);
+  if (errors.length) return { ok: false, errors };
+  return { ok: true, errors: [], courses: [...courses, normaliseCourse(input)] };
+}
+
+function updateCourse(courses, code, input) {
+  const errors = validateCourseInput(courses, { ...input, code }, code);
+  if (!courses.some(c => c.code === code)) errors.push(`Course ${code} does not exist.`);
+  if (errors.length) return { ok: false, errors };
+  const updated = normaliseCourse({ ...input, code });
+  return { ok: true, errors: [], courses: courses.map(c => c.code === code ? updated : c) };
+}
+
+function deleteCourse(courses, code) {
+  if (!courses.some(c => c.code === code)) return { ok: false, errors: [`Course ${code} does not exist.`] };
+  const removedEdges = [];
+  const next = courses.filter(c => c.code !== code).map(c => {
+    if (c.prerequisites.includes(code)) removedEdges.push(`${c.code} <- ${code}`);
+    return { ...c, prerequisites: c.prerequisites.filter(p => p !== code) };
+  });
+  return { ok: true, errors: [], courses: next, removedEdges };
+}
+
+function addPrerequisite(courses, courseCode, prereqCode) {
+  const course = courses.find(c => c.code === courseCode);
+  if (!course) return { ok: false, errors: [`Course ${courseCode} does not exist.`] };
+  if (!courses.some(c => c.code === prereqCode)) return { ok: false, errors: [`Prerequisite ${prereqCode} does not exist.`] };
+  if (course.prerequisites.includes(prereqCode)) return { ok: false, errors: [`${prereqCode} is already a prerequisite of ${courseCode}.`] };
+  if (wouldCreateCycle(courses, courseCode, prereqCode)) {
+    return { ok: false, errors: [`Rejected: ${courseCode} <- ${prereqCode} would create a prerequisite cycle. ${courseCode} is already required before ${prereqCode}, so the reverse edge is inconsistent.`] };
+  }
+  return { ok: true, errors: [], courses: courses.map(c => c.code === courseCode ? { ...c, prerequisites: [...c.prerequisites, prereqCode] } : c) };
+}
+
+function removePrerequisite(courses, courseCode, prereqCode) {
+  const course = courses.find(c => c.code === courseCode);
+  if (!course) return { ok: false, errors: [`Course ${courseCode} does not exist.`] };
+  if (!course.prerequisites.includes(prereqCode)) return { ok: false, errors: [`${prereqCode} is not a prerequisite of ${courseCode}.`] };
+  return { ok: true, errors: [], courses: courses.map(c => c.code === courseCode ? { ...c, prerequisites: c.prerequisites.filter(p => p !== prereqCode) } : c) };
+}
+
+function triplesFor(courses, code) {
+  const c = courses.find(x => x.code === code);
+  if (!c) return [];
+  const t = [
+    `${code} rdf:type Course`,
+    `${code} hasTitle "${c.title}"`,
+    `${code} hasCreditHours ${c.credit_hours}`,
+    `${code} recommendedInSemester ${c.recommended_semester}`,
+    `${code} belongsToDepartment "${c.department}"`,
+    `${code} hasCategory ${c.category}`,
+  ];
+  c.prerequisites.forEach(p => t.push(`${code} hasPrerequisite ${p}`));
+  c.subjects.forEach(s => t.push(`${code} coversSubject "${s}"`));
+  [...ancestorsOf(courses, code)].sort().forEach(a => {
+    if (!c.prerequisites.includes(a)) t.push(`${code} requiresTransitively ${a}  (inferred)`);
+  });
+  return t;
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { advise, proveEligible, requiresTransitive, unlockValue, missingFor, buildIndex,
+    ancestorsOf, wouldCreateCycle, validateCourseInput, addCourse, updateCourse, deleteCourse,
+    addPrerequisite, removePrerequisite, triplesFor };
+}
+
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const clone = x => JSON.parse(JSON.stringify(x));
+let courses = clone(DATA.courses);
+let interests = new Set(), semester = 1, selected = null, editorMode = "view", proofTimer = null;
+let toastTimer = null;
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),2800); }
+const byCode = () => { const m={}; courses.forEach(c=>m[c.code]=c); return m; };
+function descendantsOf(code){ const rev={}; courses.forEach(c=>c.prerequisites.forEach(p=>{(rev[p]=rev[p]||[]).push(c.code);})); const seen=new Set(), stack=[...(rev[code]||[])]; while(stack.length){ const c=stack.pop(); if(seen.has(c)) continue; seen.add(c); stack.push(...(rev[c]||[])); } return seen; }
+function readProfile(){ return { student_id:$("sid").value.trim()||"BSAI-2026-100", name:$("name").value.trim()||"Student", current_semester:semester, completed_courses:[...document.querySelectorAll(".done:checked")].map(cb=>cb.value), interests:[...interests] }; }
+function setCompleted(code,val){ const cb=document.querySelector(`.done[value="${code}"]`); if(cb) cb.checked=val; }
+
+function buildProfile(){
+  const sel=$("scenario");
+  sel.innerHTML = DATA.students.map((s,i)=>`<option value="${i}">${i+1}. ${esc(s.name)} (semester ${s.current_semester})</option>`).join("") + `<option value="custom">Custom profile</option>`;
+  sel.onchange=()=>{ if(sel.value!=="custom") loadScenario(+sel.value); };
+  $("semMinus").onclick=()=>{ if(semester>1){semester--; $("semVal").textContent="Semester "+semester; render();} };
+  $("semPlus").onclick=()=>{ if(semester<8){semester++; $("semVal").textContent="Semester "+semester; render();} };
+  $("name").addEventListener("input",render); $("sid").addEventListener("input",render);
+  $("addCourseBtn").onclick=()=>{ editorMode="add"; selected=null; renderEditor(); $("editorCard").scrollIntoView({behavior:"smooth"}); };
+  $("resetBtn").onclick=()=>{ courses=clone(DATA.courses); selected=null; editorMode="view"; buildChecks(); buildInterests(); toast("Knowledge base reset to the sample curriculum (27 courses)."); render(); };
+  $("exportBtn").onclick=exportCsv;
+  $("playProof").onclick=()=>renderProof(true);
+  $("showProof").onclick=()=>renderProof(false);
+  $("goal").onchange=()=>renderProof(false);
+}
+function loadScenario(i){ const s=DATA.students[i];
+  $("name").value=s.name; $("sid").value=s.student_id; semester=s.current_semester; $("semVal").textContent="Semester "+semester;
+  document.querySelectorAll(".done").forEach(cb=>cb.checked=s.completed_courses.includes(cb.value));
+  interests=new Set(s.interests); buildInterests(); render(); toast(`Loaded ${s.name}.`); }
+function buildChecks(){
+  const prev=new Set([...document.querySelectorAll(".done:checked")].map(cb=>cb.value));
+  const box=$("completedBox"); box.innerHTML="";
+  for(let s=1;s<=8;s++){ const list=courses.filter(c=>c.recommended_semester===s).sort((a,b)=>a.code.localeCompare(b.code)); if(!list.length) continue;
+    const d=document.createElement("details"); if(s<=3) d.open=true;
+    d.innerHTML=`<summary>Semester ${s} (${list.length})</summary><div class="checks">`+list.map(c=>`<label><input type="checkbox" class="done" value="${c.code}"${prev.has(c.code)?" checked":""}> <span><b>${c.code}</b> ${esc(c.title)}</span></label>`).join("")+"</div>";
+    box.appendChild(d); }
+  document.querySelectorAll(".done").forEach(cb=>cb.addEventListener("change",render));
+}
+function buildInterests(){
+  const subjects=[...new Set(courses.flatMap(c=>c.subjects))].sort();
+  $("interestBox").innerHTML=subjects.map(sub=>`<button class="chip${interests.has(sub)?" on":""}" data-sub="${esc(sub)}">${esc(sub)}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(ch=>ch.onclick=()=>{ const sub=ch.dataset.sub; interests.has(sub)?interests.delete(sub):interests.add(sub); ch.classList.toggle("on"); render(); });
+}
+function exportCsv(){
+  const head="code,title,credit_hours,recommended_semester,department,programs,prerequisites,subjects,category";
+  const rows=courses.map(c=>[c.code,`"${c.title.replace(/"/g,'""')}"`,c.credit_hours,c.recommended_semester,c.department,c.programs.join(";"),c.prerequisites.join(";"),c.subjects.join(";"),c.category].join(","));
+  const blob=new Blob([[head,...rows].join("\n")],{type:"text/csv"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="courses_edited.csv"; a.click(); URL.revokeObjectURL(a.href);
+  toast("Knowledge base exported as courses_edited.csv");
+}
+function graphSvg(result){
+  const status={}; result.eligible.forEach(a=>status[a.course.code]=["eligible",a.rank]); result.blocked.forEach(a=>status[a.course.code]=["blocked",null]); result.completed.forEach(a=>status[a.course.code]=["completed",null]);
+  const colors={completed:["#1d8a4e","#ffffff"],eligible:["#2563eb","#ffffff"],blocked:["#f3c969","#4a3203"]};
+  const colW=122,rowH=52,nodeW=104,nodeH=35,pad=14;
+  const bySem={}; courses.forEach(c=>{(bySem[c.recommended_semester]=bySem[c.recommended_semester]||[]).push(c);});
+  Object.values(bySem).forEach(v=>v.sort((a,b)=>a.code.localeCompare(b.code)));
+  const maxRows=Math.max(1,...Object.values(bySem).map(v=>v.length));
+  const width=pad*2+8*colW, height=pad*2+20+maxRows*rowH, pos={};
+  let svg=`<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Knowledge graph"><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#7d93ad"/></marker></defs>`;
+  for(let s=1;s<=8;s++){ const x=pad+(s-1)*colW; svg+=`<text x="${x+nodeW/2}" y="${pad+7}" text-anchor="middle" font-size="12" font-weight="700" fill="#33475f">Semester ${s}</text>`; (bySem[s]||[]).forEach((c,i)=>{pos[c.code]={x,y:pad+18+i*rowH};}); }
+  for(const c of courses) for(const p of c.prerequisites){ if(!pos[p]||!pos[c.code]) continue; const a=pos[p],b=pos[c.code]; svg+=`<line class="gedge" data-from="${p}" data-to="${c.code}" x1="${a.x+nodeW}" y1="${a.y+nodeH/2}" x2="${b.x-3}" y2="${b.y+nodeH/2}" stroke="#9db2cc" stroke-width="1.3" marker-end="url(#arr)"/>`; }
+  for(const c of courses){ const p=pos[c.code],st=status[c.code][0],rank=status[c.code][1],[fill,fg]=colors[st];
+    svg+=`<g class="gnode${selected===c.code?" sel":""}" data-code="${c.code}"><rect x="${p.x}" y="${p.y}" width="${nodeW}" height="${nodeH}" rx="9" fill="${fill}"/><text x="${p.x+nodeW/2}" y="${p.y+15}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${fg}">${c.code}</text><text x="${p.x+nodeW/2}" y="${p.y+28}" text-anchor="middle" font-size="9.5" fill="${fg}">${st}${rank?" #"+rank:""}</text></g>`; }
+  return svg+"</svg>";
+}
+function kbCounts(){
+  const edges=courses.reduce((s,c)=>s+c.prerequisites.length,0);
+  let transitive=0; courses.forEach(c=>{ transitive+=ancestorsOf(courses,c.code).size; });
+  return { n:courses.length, edges, transitive, inferred: Math.max(0,transitive-edges) };
+}
+function courseForm(c, isAdd){
+  const others=courses.filter(x=>x.code!==(c?c.code:null)).sort((a,b)=>a.code.localeCompare(b.code));
+  const pre=new Set(c?c.prerequisites:[]);
+  return `<div id="formErrors"></div>
+  <div class="formgrid">
+    <div><label>Course code ${isAdd?"(e.g. CS601, AI311)":"(fixed — delete and re-add to rename)"}</label><input type="text" id="f_code" value="${c?c.code:""}" ${isAdd?"":"disabled"}></div>
+    <div><label>Title</label><input type="text" id="f_title" value="${c?esc(c.title):""}"></div>
+    <div><label>Credit hours (1–6)</label><input type="number" id="f_cr" min="1" max="6" value="${c?c.credit_hours:3}"></div>
+    <div><label>Recommended semester (1–8)</label><input type="number" id="f_sem" min="1" max="8" value="${c?c.recommended_semester:1}"></div>
+    <div><label>Department</label><input type="text" id="f_dept" value="${c?esc(c.department):"Computer Science"}"></div>
+    <div><label>Category</label><select id="f_cat"><option${c&&c.category==="Core"?" selected":""}>Core</option><option${c&&c.category==="Elective"?" selected":""}>Elective</option></select></div>
+  </div>
+  <label>Subjects (comma separated)</label><input type="text" id="f_subj" value="${c?esc(c.subjects.join(", ")):""}" placeholder="Machine Learning, Data Science">
+  <label>Prerequisites (tick to link in the graph)</label>
+  <div class="prereqbox"><div class="checks">${others.map(o=>`<label><input type="checkbox" class="f_pre" value="${o.code}"${pre.has(o.code)?" checked":""}> <span><b>${o.code}</b> ${esc(o.title)}</span></label>`).join("")}</div></div>
+  <div class="row" style="margin-top:12px">
+    <button class="btn" id="saveCourse">${isAdd?"Add course to graph":"Save changes"}</button>
+    <button class="btn ghost" id="cancelEdit">Cancel</button>
+  </div>`;
+}
+function readForm(){
+  return { code:$("f_code").value, title:$("f_title").value, credit_hours:$("f_cr").value,
+    recommended_semester:$("f_sem").value, department:$("f_dept").value, category:$("f_cat").value,
+    subjects:$("f_subj").value.split(",").map(s=>s.trim()).filter(Boolean),
+    prerequisites:[...document.querySelectorAll(".f_pre:checked")].map(cb=>cb.value),
+    programs:["BS Artificial Intelligence"] };
+}
+function showErrors(errors){ $("formErrors").innerHTML=errors.length?`<div class="errors"><b>Cannot save — knowledge base consistency:</b><ul style="margin:4px 0 0;padding-left:17px">${errors.map(e=>`<li>${esc(e)}</li>`).join("")}</ul></div>`:""; }
+function renderEditor(result){
+  const ed=$("editor"); const map=byCode();
+  if(editorMode==="add"){
+    ed.innerHTML=`<h3 style="margin-top:0">Add a new course</h3><p class="small">The new node and its prerequisite arrows appear in the graph immediately, and all advice is re-proved on the extended knowledge base.</p>`+courseForm(null,true);
+    $("saveCourse").onclick=()=>{ const input=readForm(); const r=addCourse(courses,input);
+      if(!r.ok){ showErrors(r.errors); return; }
+      courses=r.courses; selected=input.code.trim().toUpperCase(); editorMode="view";
+      buildChecks(); buildInterests(); toast(`Course ${selected} added — graph extended to ${courses.length} courses.`); render(); };
+    $("cancelEdit").onclick=()=>{ editorMode="view"; renderEditor(result); };
+    return;
+  }
+  if(!selected || !map[selected]){ ed.innerHTML=`<p class="hint">No course selected. Click any course in the graph to read its facts, RDF triples, and reasoning — or press <b>Add a course</b> to extend the graph.</p>`; return; }
+  const c=map[selected];
+  const a=[...result.eligible,...result.blocked,...result.completed].find(x=>x.course.code===selected);
+  const anc=[...ancestorsOf(courses,selected)].sort(); const desc=[...descendantsOf(selected)].sort();
+  if(editorMode==="edit"){
+    ed.innerHTML=`<h3 style="margin-top:0">Edit ${c.code}</h3>`+courseForm(c,false);
+    $("saveCourse").onclick=()=>{ const r=updateCourse(courses,selected,readForm());
+      if(!r.ok){ showErrors(r.errors); return; }
+      courses=r.courses; editorMode="view"; buildChecks(); buildInterests(); toast(`${selected} updated — advice re-proved.`); render(); };
+    $("cancelEdit").onclick=()=>{ editorMode="view"; renderEditor(result); };
+    return;
+  }
+  ed.innerHTML=`
+    <h3 style="margin-top:0">${c.code} — ${esc(c.title)} <span class="pill p-${a.status}">${a.status}${a.rank?" #"+a.rank:""}</span></h3>
+    <div class="small">${c.credit_hours} credit hours · semester ${c.recommended_semester} · ${c.category} · ${esc(c.department)}<br>
+    Prerequisites: ${c.prerequisites.join(", ")||"none"} · Full prerequisite path: ${anc.join(", ")||"none"} · Unlocks: ${desc.join(", ")||"nothing yet"}</div>
+    <ul style="font-size:13.5px;line-height:1.55;padding-left:17px">${a.reasons.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>
+    <div class="row">
+      <button class="btn" id="toggleDone">${a.status==="completed"?"Mark as not completed":"Mark as completed"}</button>
+      <button class="btn ghost" id="editBtn">✎ Edit course</button>
+      <button class="btn ghost" id="goalBtn">Prove eligibility</button>
+      <button class="btn danger" id="deleteBtn">Delete course</button>
+    </div>
+    <h3>RDF triples for ${c.code} <span class="small">(generated live from the knowledge base)</span></h3>
+    <div class="triples">${triplesFor(courses,c.code).map(esc).join("<br>")}</div>`;
+  $("toggleDone").onclick=()=>{ setCompleted(selected, a.status!=="completed"); toast(`${selected} ${a.status==="completed"?"unmarked":"marked completed"} — advice updated.`); render(); };
+  $("editBtn").onclick=()=>{ editorMode="edit"; renderEditor(result); };
+  $("goalBtn").onclick=()=>{ $("goal").value=selected; renderProof(true); $("goal").scrollIntoView({behavior:"smooth"}); };
+  $("deleteBtn").onclick=()=>{ const dependents=descendantsOf(selected).size;
+    const panel=document.createElement("div"); panel.className="alert alert-red"; panel.id="delConfirm";
+    panel.innerHTML=`<b>Delete ${c.code} ${esc(c.title)}?</b><br>${dependents?`Warning: ${dependents} course(s) depend on it. Their prerequisite links to ${c.code} will be removed so the graph stays consistent.`:"No course depends on it."}<div class="row" style="margin-top:9px"><button class="btn danger small" id="delYes">Yes, delete</button><button class="btn ghost small" id="delNo">Cancel</button></div>`;
+    $("editor").appendChild(panel);
+    $("delNo").onclick=()=>panel.remove();
+    $("delYes").onclick=()=>{ const r=deleteCourse(courses,selected); if(!r.ok){ toast(r.errors[0]); return; }
+      courses=r.courses; selected=null; editorMode="view"; buildChecks(); buildInterests();
+      toast(`${c.code} deleted${r.removedEdges.length?`; removed ${r.removedEdges.length} dangling link(s)`:""}. Graph now has ${courses.length} courses.`); render(); }; };
+}
+function proofNodes(node,depth,out){ out.push({node,depth}); node.children.forEach(ch=>proofNodes(ch,depth+1,out)); return out; }
+function renderProof(animate){
+  const profile=readProfile(); const code=$("goal").value; if(!code) return;
+  const tree=proveEligible(courses,profile,code); const flat=proofNodes(tree,0,[]);
+  $("proof").innerHTML=(tree.success?`<div class="alert alert-green"><b>eligible(${code}) is PROVED.</b> All prerequisites are satisfied.</div>`:`<div class="alert alert-red"><b>eligible(${code}) cannot be proved.</b> The FAIL leaves below are the missing prerequisites.</div>`)+`<div class="proof">`+flat.map(f=>`<div class="pnode" style="margin-left:${f.depth*20}px"><span class="${f.node.success?"pass":"fail"}">[${f.node.success?"PASS":"FAIL"}]</span> ${esc(f.node.goal)}${f.node.detail?" — "+esc(f.node.detail):""}</div>`).join("")+"</div>";
+  const nodes=[...document.querySelectorAll(".pnode")];
+  if(animate){ nodes.forEach(n=>n.classList.remove("show")); let k=0; clearInterval(proofTimer); proofTimer=setInterval(()=>{ if(k<nodes.length){ nodes[k].classList.add("show"); k++; } else clearInterval(proofTimer); },240); }
+  else nodes.forEach(n=>n.classList.add("show"));
+}
+function render(){
+  const profile=readProfile(); const result=advise(courses,profile);
+  const doneN=profile.completed_courses.length;
+  $("doneCount").textContent=`— ${doneN} of ${courses.length} completed`;
+  // Advice
+  let adv=`<div class="metrics">
+    <div class="metric"><b>${result.eligible.length}</b><span>Eligible</span></div>
+    <div class="metric"><b>${result.blocked.length}</b><span>Blocked</span></div>
+    <div class="metric"><b>${result.completed.length}</b><span>Completed</span></div></div>`;
+  if(result.conflicts.length) adv+=result.conflicts.map(c=>`<div class="alert alert-red"><b>Conflict — ${esc(c.kind)}:</b> ${esc(c.message)}</div>`).join("");
+  adv+=`<h3>Recommended courses</h3>`;
+  adv+= result.eligible.length? result.eligible.map(a=>`<div class="rec"><h3>#${a.rank} ${a.course.code} ${esc(a.course.title)}</h3><div class="small">${a.course.credit_hours} cr · semester ${a.course.recommended_semester} · unlocks ${a.unlock_value}</div><ul>${a.reasons.map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div>`).join("")
+    : `<div class="alert alert-blue">No eligible courses yet. Tick completed courses, or add courses and links in the graph.</div>`;
+  if(result.suggested_load.length) adv+=`<div class="alert alert-green"><b>Suggested load (${result.suggested_credits} cr, cap 18):</b> ${result.suggested_load.map(a=>a.course.code).join(", ")}</div>`;
+  adv+=`<h3>Blocked courses</h3>`;
+  adv+= result.blocked.length? result.blocked.map(a=>`<div class="rec blocked"><h3>${a.course.code} ${esc(a.course.title)}</h3><div class="small">Missing: ${a.missing_all.join(", ")} · earliest semester ${a.earliest_semester}</div><ul>${a.reasons.map(r=>`<li>${esc(r)}</li>`).join("")}</ul><div style="margin-top:7px"><span class="small">What-if:</span> ${a.missing_all.map(m=>`<button class="sim" data-sim="${m}">✓ complete ${m}</button>`).join("")}</div></div>`).join("")
+    : `<div class="alert alert-green">Nothing is blocked.</div>`;
+  adv+=`<div class="row" style="margin-top:10px"><button class="btn ghost small" id="dlReport">Download advising report</button></div>`;
+  $("advice").innerHTML=adv;
+  document.querySelectorAll("[data-sim]").forEach(b=>b.onclick=()=>{ setCompleted(b.dataset.sim,true); toast(`What-if: ${b.dataset.sim} completed — advice updated.`); render(); });
+  $("dlReport").onclick=()=>{ const p=profile; let out=`# Advising Report — ${p.name} (${p.student_id})\nSemester ${p.current_semester} · Completed ${p.completed_courses.length} · Interests: ${p.interests.join(", ")||"none"}\n\n## Recommended\n`+result.eligible.map(a=>`\n### #${a.rank} ${a.course.code} ${a.course.title}\n`+a.reasons.map(r=>`- ${r}`).join("\n")).join("\n")+`\n\n## Suggested load: ${result.suggested_credits} cr\n`+result.suggested_load.map(a=>`- ${a.course.code} ${a.course.title}`).join("\n")+`\n\n## Blocked\n`+result.blocked.map(a=>`- ${a.course.code} ${a.course.title}: missing ${a.missing_all.join(", ")}`).join("\n")+`\n\n## Conflicts (${result.conflicts.length})\n`+(result.conflicts.map(c=>`- ${c.kind}: ${c.message}`).join("\n")||"None.")+`\n\nKnowledge base: ${courses.length} courses (edited in demo session). Smart University Course Advisor (KRR-Based) — Muhammad Adnan.`;
+    const blob=new Blob([out],{type:"text/markdown"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`advising-report-${p.student_id}.md`; a.click(); URL.revokeObjectURL(a.href); };
+  // Graph + stats
+  const kc=kbCounts();
+  $("kbStats").innerHTML=`<span class="kbstat">${kc.n} courses</span><span class="kbstat">${kc.edges} prerequisite links</span><span class="kbstat">${kc.transitive} transitive requirements</span><span class="kbstat">${kc.inferred} inferred (RDFS chain)</span><span class="kbstat">${result.trace.length} rule firings</span>`;
+  $("graphBox").innerHTML=graphSvg(result);
+  document.querySelectorAll(".gnode").forEach(g=>g.onclick=()=>{ selected=g.dataset.code; editorMode="view"; render(); });
+  if(selected){ const anc=ancestorsOf(courses,selected), desc=descendantsOf(selected);
+    document.querySelectorAll(".gnode").forEach(g=>{ const code=g.dataset.code; g.classList.toggle("dim", !(code===selected||anc.has(code)||desc.has(code))); });
+    document.querySelectorAll(".gedge").forEach(e=>{ const onPath=(e.dataset.to===selected&&anc.has(e.dataset.from))||(anc.has(e.dataset.to)&&anc.has(e.dataset.from))||e.dataset.from===selected; e.classList.toggle("hot",onPath); e.classList.toggle("dim",!onPath); }); }
+  // Goal select + table
+  const goalVal=$("goal").value;
+  $("goal").innerHTML=courses.slice().sort((a,b)=>a.code.localeCompare(b.code)).map(c=>`<option value="${c.code}">${c.code} — ${esc(c.title)}</option>`).join("");
+  $("goal").value = courses.some(c=>c.code===goalVal)? goalVal : (courses.some(c=>c.code==="CS601")?"CS601":courses[0].code);
+  renderProof(false);
+  const all=[...result.eligible,...result.blocked,...result.completed].sort((a,b)=>a.course.recommended_semester-b.course.recommended_semester||a.course.code.localeCompare(b.course.code));
+  $("kbTable").innerHTML=`<table><tr><th>Code</th><th>Course</th><th>Sem</th><th>Cr</th><th>Status</th><th>Prerequisites</th><th>Subjects</th></tr>`+all.map(a=>`<tr><td><b>${a.course.code}</b></td><td>${esc(a.course.title)}</td><td>${a.course.recommended_semester}</td><td>${a.course.credit_hours}</td><td><span class="pill p-${a.status}">${a.status}${a.rank?" #"+a.rank:""}</span></td><td>${a.course.prerequisites.join(", ")||"—"}</td><td>${a.course.subjects.join(", ")}</td></tr>`).join("")+"</table>";
+  renderEditor(result);
+}
+buildProfile(); buildChecks(); buildInterests();
+$("scenario").value="1"; loadScenario(1);
+</script>
+</body>
+</html>

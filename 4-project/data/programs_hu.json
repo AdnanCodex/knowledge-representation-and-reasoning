@@ -1,0 +1,20 @@
+{
+  "departments": [
+    {
+      "code": "CSIT",
+      "name": "Department of Computer Science and Information Technology"
+    },
+    {
+      "code": "MTH",
+      "name": "Department of Mathematics"
+    }
+  ],
+  "programs": [
+    {
+      "code": "BSAI",
+      "name": "BS Artificial Intelligence",
+      "department": "Department of Computer Science and Information Technology",
+      "total_semesters": 8
+    }
+  ]
+}

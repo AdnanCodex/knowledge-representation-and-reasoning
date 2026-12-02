@@ -1,0 +1,593 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix uca: <http://example.org/smart-university-course-advisor#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/smart-university-course-advisor> a owl:Ontology ;
+    rdfs:label "Smart University Course Advisor Ontology"@en ;
+    rdfs:comment "Ontology for a KRR-based university course advisor: students, courses, prerequisites, programs, departments, and subjects. Author: Muhammad Adnan."@en .
+
+uca:completedCourse a owl:ObjectProperty ;
+    rdfs:label "completed course"@en ;
+    rdfs:comment "A course the student has passed."@en ;
+    rdfs:domain uca:Student ;
+    rdfs:range uca:Course .
+
+uca:courseCode a owl:DatatypeProperty ;
+    rdfs:label "course code"@en ;
+    rdfs:comment "Unique course code, e.g. CS502."@en ;
+    rdfs:domain uca:Course ;
+    rdfs:range xsd:string .
+
+uca:courseTitle a owl:DatatypeProperty ;
+    rdfs:label "course title"@en ;
+    rdfs:comment "Full course title."@en ;
+    rdfs:domain uca:Course ;
+    rdfs:range xsd:string .
+
+uca:course_CS102 a uca:CoreCourse ;
+    rdfs:label "CS102 Introduction to Computing"@en ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science ;
+    uca:courseCode "CS102" ;
+    uca:courseTitle "Introduction to Computing" ;
+    uca:coversSubject uca:subject_Computing_Fundamentals,
+        uca:subject_Programming ;
+    uca:creditHours 2 ;
+    uca:offeredInProgram uca:program_BSAI,
+        uca:program_BSCS ;
+    uca:recommendedSemester 1 .
+
+uca:course_CS602 a uca:AdvancedCourse,
+        uca:ElectiveCourse ;
+    rdfs:label "CS602 Natural Language Processing"@en ;
+    uca:belongsToDepartment uca:dept_Department_of_Artificial_Intelligence ;
+    uca:courseCode "CS602" ;
+    uca:courseTitle "Natural Language Processing" ;
+    uca:coversSubject uca:subject_Artificial_Intelligence,
+        uca:subject_Natural_Language_Processing ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS402,
+        uca:course_CS502 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 6 .
+
+uca:course_CS603 a uca:AdvancedCourse,
+        uca:ElectiveCourse ;
+    rdfs:label "CS603 Computer Vision"@en ;
+    uca:belongsToDepartment uca:dept_Department_of_Artificial_Intelligence ;
+    uca:courseCode "CS603" ;
+    uca:courseTitle "Computer Vision" ;
+    uca:coversSubject uca:subject_Artificial_Intelligence,
+        uca:subject_Computer_Vision ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS502,
+        uca:course_MTH201 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 6 .
+
+uca:course_CS701 a uca:AdvancedCourse,
+        uca:ElectiveCourse ;
+    rdfs:label "CS701 Generative AI"@en ;
+    uca:belongsToDepartment uca:dept_Department_of_Artificial_Intelligence ;
+    uca:courseCode "CS701" ;
+    uca:courseTitle "Generative AI" ;
+    uca:coversSubject uca:subject_Deep_Learning,
+        uca:subject_Generative_AI ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS601 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 7 .
+
+uca:course_CS702 a uca:AdvancedCourse,
+        uca:ElectiveCourse ;
+    rdfs:label "CS702 Reinforcement Learning"@en ;
+    uca:belongsToDepartment uca:dept_Department_of_Artificial_Intelligence ;
+    uca:courseCode "CS702" ;
+    uca:courseTitle "Reinforcement Learning" ;
+    uca:coversSubject uca:subject_Machine_Learning,
+        uca:subject_Reinforcement_Learning ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS502,
+        uca:course_MTH301 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 7 .
+
+uca:course_CS703 a uca:AdvancedCourse,
+        uca:ElectiveCourse ;
+    rdfs:label "CS703 Big Data Analytics"@en ;
+    uca:belongsToDepartment uca:dept_Department_of_Artificial_Intelligence ;
+    uca:courseCode "CS703" ;
+    uca:courseTitle "Big Data Analytics" ;
+    uca:coversSubject uca:subject_Big_Data,
+        uca:subject_Data_Science ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS302,
+        uca:course_CS503 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 7 .
+
+uca:course_CS704 a uca:AdvancedCourse,
+        uca:ElectiveCourse ;
+    rdfs:label "CS704 Cyber Security"@en ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science ;
+    uca:courseCode "CS704" ;
+    uca:courseTitle "Cyber Security" ;
+    uca:coversSubject uca:subject_Cybersecurity,
+        uca:subject_Networks ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS303,
+        uca:course_CS401 ;
+    uca:offeredInProgram uca:program_BSAI,
+        uca:program_BSCS ;
+    uca:recommendedSemester 7 .
+
+uca:course_CS801 a uca:AdvancedCourse,
+        uca:ElectiveCourse ;
+    rdfs:label "CS801 AI Agents and Intelligent Systems"@en ;
+    uca:belongsToDepartment uca:dept_Department_of_Artificial_Intelligence ;
+    uca:courseCode "CS801" ;
+    uca:courseTitle "AI Agents and Intelligent Systems" ;
+    uca:coversSubject uca:subject_AI_Agents,
+        uca:subject_Artificial_Intelligence,
+        uca:subject_Generative_AI ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS601,
+        uca:course_CS604 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 8 .
+
+uca:course_CS802 a uca:AdvancedCourse,
+        uca:CoreCourse ;
+    rdfs:label "CS802 Final Year Project"@en ;
+    uca:belongsToDepartment uca:dept_Department_of_Artificial_Intelligence ;
+    uca:courseCode "CS802" ;
+    uca:courseTitle "Final Year Project" ;
+    uca:coversSubject uca:subject_Artificial_Intelligence,
+        uca:subject_Software_Engineering ;
+    uca:creditHours 6 ;
+    uca:hasPrerequisite uca:course_CS403,
+        uca:course_CS501 ;
+    uca:offeredInProgram uca:program_BSAI,
+        uca:program_BSCS ;
+    uca:recommendedSemester 8 .
+
+uca:course_CS803 a uca:AdvancedCourse,
+        uca:ElectiveCourse ;
+    rdfs:label "CS803 Robotics"@en ;
+    uca:belongsToDepartment uca:dept_Department_of_Artificial_Intelligence ;
+    uca:courseCode "CS803" ;
+    uca:courseTitle "Robotics" ;
+    uca:coversSubject uca:subject_Artificial_Intelligence,
+        uca:subject_Robotics ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS501,
+        uca:course_MTH201 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 8 .
+
+uca:coversSubject a owl:ObjectProperty ;
+    rdfs:label "covers subject"@en ;
+    rdfs:comment "A subject area taught by the course."@en ;
+    rdfs:domain uca:Course ;
+    rdfs:range uca:Subject .
+
+uca:currentSemester a owl:DatatypeProperty ;
+    rdfs:label "current semester"@en ;
+    rdfs:comment "Semester the student is currently in (1-8)."@en ;
+    rdfs:domain uca:Student ;
+    rdfs:range xsd:integer .
+
+uca:offeredInProgram a owl:ObjectProperty ;
+    rdfs:label "offered in program"@en ;
+    rdfs:comment "A degree program whose curriculum includes the course."@en ;
+    rdfs:domain uca:Course ;
+    rdfs:range uca:Program .
+
+uca:studentId a owl:DatatypeProperty ;
+    rdfs:label "student ID"@en ;
+    rdfs:comment "University registration ID of the student."@en ;
+    rdfs:domain uca:Student ;
+    rdfs:range xsd:string .
+
+uca:Person a owl:Class ;
+    rdfs:label "Person"@en ;
+    rdfs:comment "A person in the university domain."@en .
+
+uca:belongsToDepartment a owl:ObjectProperty ;
+    rdfs:label "belongs to department"@en ;
+    rdfs:comment "The department that offers the course."@en ;
+    rdfs:domain uca:Course ;
+    rdfs:range uca:Department .
+
+uca:course_CS101 a uca:CoreCourse ;
+    rdfs:label "CS101 Programming Fundamentals"@en ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science ;
+    uca:courseCode "CS101" ;
+    uca:courseTitle "Programming Fundamentals" ;
+    uca:coversSubject uca:subject_Programming,
+        uca:subject_Software_Engineering ;
+    uca:creditHours 3 ;
+    uca:offeredInProgram uca:program_BSAI,
+        uca:program_BSCS ;
+    uca:recommendedSemester 1 .
+
+uca:course_CS303 a uca:CoreCourse ;
+    rdfs:label "CS303 Computer Networks"@en ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science ;
+    uca:courseCode "CS303" ;
+    uca:courseTitle "Computer Networks" ;
+    uca:coversSubject uca:subject_Cybersecurity,
+        uca:subject_Networks ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS301 ;
+    uca:offeredInProgram uca:program_BSAI,
+        uca:program_BSCS ;
+    uca:recommendedSemester 4 .
+
+uca:course_CS401 a uca:CoreCourse ;
+    rdfs:label "CS401 Operating Systems"@en ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science ;
+    uca:courseCode "CS401" ;
+    uca:courseTitle "Operating Systems" ;
+    uca:coversSubject uca:subject_Operating_Systems,
+        uca:subject_Software_Engineering ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS301 ;
+    uca:offeredInProgram uca:program_BSAI,
+        uca:program_BSCS ;
+    uca:recommendedSemester 4 .
+
+uca:course_CS403 a uca:CoreCourse ;
+    rdfs:label "CS403 Software Engineering"@en ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science ;
+    uca:courseCode "CS403" ;
+    uca:courseTitle "Software Engineering" ;
+    uca:coversSubject uca:subject_Software_Engineering ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS201,
+        uca:course_CS302 ;
+    uca:offeredInProgram uca:program_BSAI,
+        uca:program_BSCS ;
+    uca:recommendedSemester 4 .
+
+uca:course_CS503 a uca:AdvancedCourse,
+        uca:ElectiveCourse ;
+    rdfs:label "CS503 Data Mining"@en ;
+    uca:belongsToDepartment uca:dept_Department_of_Artificial_Intelligence ;
+    uca:courseCode "CS503" ;
+    uca:courseTitle "Data Mining" ;
+    uca:coversSubject uca:subject_Data_Science,
+        uca:subject_Machine_Learning ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS302,
+        uca:course_MTH301 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 5 .
+
+uca:course_CS604 a uca:AdvancedCourse,
+        uca:CoreCourse ;
+    rdfs:label "CS604 Knowledge Representation and Reasoning"@en ;
+    uca:belongsToDepartment uca:dept_Department_of_Artificial_Intelligence ;
+    uca:courseCode "CS604" ;
+    uca:courseTitle "Knowledge Representation and Reasoning" ;
+    uca:coversSubject uca:subject_Artificial_Intelligence,
+        uca:subject_Knowledge_Representation ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS402,
+        uca:course_CS501 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 6 .
+
+uca:creditHours a owl:DatatypeProperty ;
+    rdfs:label "credit hours"@en ;
+    rdfs:comment "Credit hours carried by the course."@en ;
+    rdfs:domain uca:Course ;
+    rdfs:range xsd:integer .
+
+uca:enrolledInProgram a owl:ObjectProperty ;
+    rdfs:label "enrolled in program"@en ;
+    rdfs:comment "The degree program the student is enrolled in."@en ;
+    rdfs:domain uca:Student ;
+    rdfs:range uca:Program .
+
+uca:recommendedSemester a owl:DatatypeProperty ;
+    rdfs:label "recommended semester"@en ;
+    rdfs:comment "Semester (1-8) in which the course is normally taken."@en ;
+    rdfs:domain uca:Course ;
+    rdfs:range xsd:integer .
+
+uca:requiresTransitive a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "requires (transitive)"@en ;
+    rdfs:comment "Transitive prerequisite closure, inferred by the property chain hasPrerequisite o hasPrerequisite -> requiresTransitive."@en ;
+    rdfs:domain uca:Course ;
+    rdfs:range uca:Course ;
+    owl:propertyChainAxiom ( uca:hasPrerequisite uca:hasPrerequisite ) .
+
+uca:subject_AI_Agents a uca:Subject ;
+    rdfs:label "AI Agents"@en .
+
+uca:subject_Big_Data a uca:Subject ;
+    rdfs:label "Big Data"@en .
+
+uca:subject_Computer_Vision a uca:Subject ;
+    rdfs:label "Computer Vision"@en .
+
+uca:subject_Computing_Fundamentals a uca:Subject ;
+    rdfs:label "Computing Fundamentals"@en .
+
+uca:subject_Databases a uca:Subject ;
+    rdfs:label "Databases"@en .
+
+uca:subject_Knowledge_Representation a uca:Subject ;
+    rdfs:label "Knowledge Representation"@en .
+
+uca:subject_Natural_Language_Processing a uca:Subject ;
+    rdfs:label "Natural Language Processing"@en .
+
+uca:subject_Operating_Systems a uca:Subject ;
+    rdfs:label "Operating Systems"@en .
+
+uca:subject_Reinforcement_Learning a uca:Subject ;
+    rdfs:label "Reinforcement Learning"@en .
+
+uca:subject_Robotics a uca:Subject ;
+    rdfs:label "Robotics"@en .
+
+uca:course_CS202 a uca:CoreCourse ;
+    rdfs:label "CS202 Discrete Structures"@en ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science ;
+    uca:courseCode "CS202" ;
+    uca:courseTitle "Discrete Structures" ;
+    uca:coversSubject uca:subject_Algorithms,
+        uca:subject_Mathematics ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_MTH101 ;
+    uca:offeredInProgram uca:program_BSAI,
+        uca:program_BSCS ;
+    uca:recommendedSemester 2 .
+
+uca:course_CS402 a uca:CoreCourse ;
+    rdfs:label "CS402 Theory of Automata"@en ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science ;
+    uca:courseCode "CS402" ;
+    uca:courseTitle "Theory of Automata" ;
+    uca:coversSubject uca:subject_Algorithms,
+        uca:subject_Artificial_Intelligence ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS202 ;
+    uca:offeredInProgram uca:program_BSAI,
+        uca:program_BSCS ;
+    uca:recommendedSemester 4 .
+
+uca:course_CS601 a uca:AdvancedCourse,
+        uca:CoreCourse ;
+    rdfs:label "CS601 Deep Learning"@en ;
+    uca:belongsToDepartment uca:dept_Department_of_Artificial_Intelligence ;
+    uca:courseCode "CS601" ;
+    uca:courseTitle "Deep Learning" ;
+    uca:coversSubject uca:subject_Artificial_Intelligence,
+        uca:subject_Deep_Learning,
+        uca:subject_Machine_Learning ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS502 ;
+    uca:offeredInProgram uca:program_BSAI ;
+    uca:recommendedSemester 6 .
+
+uca:subject_Cybersecurity a uca:Subject ;
+    rdfs:label "Cybersecurity"@en .
+
+uca:subject_Deep_Learning a uca:Subject ;
+    rdfs:label "Deep Learning"@en .
+
+uca:subject_Generative_AI a uca:Subject ;
+    rdfs:label "Generative AI"@en .
+
+uca:subject_Networks a uca:Subject ;
+    rdfs:label "Networks"@en .
+
+uca:course_CS201 a uca:CoreCourse ;
+    rdfs:label "CS201 Object-Oriented Programming"@en ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science ;
+    uca:courseCode "CS201" ;
+    uca:courseTitle "Object-Oriented Programming" ;
+    uca:coversSubject uca:subject_Programming,
+        uca:subject_Software_Engineering ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS101 ;
+    uca:offeredInProgram uca:program_BSAI,
+        uca:program_BSCS ;
+    uca:recommendedSemester 2 .
+
+uca:course_CS301 a uca:CoreCourse ;
+    rdfs:label "CS301 Data Structures and Algorithms"@en ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science ;
+    uca:courseCode "CS301" ;
+    uca:courseTitle "Data Structures and Algorithms" ;
+    uca:coversSubject uca:subject_Algorithms,
+        uca:subject_Programming ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS201,
+        uca:course_CS202 ;
+    uca:offeredInProgram uca:program_BSAI,
+        uca:program_BSCS ;
+    uca:recommendedSemester 3 .
+
+uca:course_CS302 a uca:CoreCourse ;
+    rdfs:label "CS302 Database Systems"@en ;
+    uca:belongsToDepartment uca:dept_Department_of_Computer_Science ;
+    uca:courseCode "CS302" ;
+    uca:courseTitle "Database Systems" ;
+    uca:coversSubject uca:subject_Data_Science,
+        uca:subject_Databases ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS201 ;
+    uca:offeredInProgram uca:program_BSAI,
+        uca:program_BSCS ;
+    uca:recommendedSemester 3 .
+
+uca:course_MTH101 a uca:CoreCourse ;
+    rdfs:label "MTH101 Calculus I"@en ;
+    uca:belongsToDepartment uca:dept_Department_of_Mathematics ;
+    uca:courseCode "MTH101" ;
+    uca:courseTitle "Calculus I" ;
+    uca:coversSubject uca:subject_Mathematics ;
+    uca:creditHours 3 ;
+    uca:offeredInProgram uca:program_BSAI,
+        uca:program_BSCS ;
+    uca:recommendedSemester 1 .
+
+uca:course_MTH201 a uca:CoreCourse ;
+    rdfs:label "MTH201 Linear Algebra"@en ;
+    uca:belongsToDepartment uca:dept_Department_of_Mathematics ;
+    uca:courseCode "MTH201" ;
+    uca:courseTitle "Linear Algebra" ;
+    uca:coversSubject uca:subject_Machine_Learning,
+        uca:subject_Mathematics ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_MTH101 ;
+    uca:offeredInProgram uca:program_BSAI,
+        uca:program_BSCS ;
+    uca:recommendedSemester 2 .
+
+uca:dept_Department_of_Mathematics a uca:Department ;
+    rdfs:label "Department of Mathematics"@en .
+
+uca:hasPrerequisite a owl:ObjectProperty ;
+    rdfs:label "has prerequisite"@en ;
+    rdfs:comment "Direct prerequisite: the object course must be completed before the subject course."@en ;
+    rdfs:domain uca:Course ;
+    rdfs:range uca:Course ;
+    rdfs:subPropertyOf uca:requiresTransitive .
+
+uca:subject_Algorithms a uca:Subject ;
+    rdfs:label "Algorithms"@en .
+
+uca:Student a owl:Class ;
+    rdfs:label "Student"@en ;
+    rdfs:comment "A student seeking course advice."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty uca:enrolledInProgram ;
+            owl:someValuesFrom uca:Program ],
+        uca:Person .
+
+uca:course_CS501 a uca:AdvancedCourse,
+        uca:CoreCourse ;
+    rdfs:label "CS501 Artificial Intelligence"@en ;
+    uca:belongsToDepartment uca:dept_Department_of_Artificial_Intelligence ;
+    uca:courseCode "CS501" ;
+    uca:courseTitle "Artificial Intelligence" ;
+    uca:coversSubject uca:subject_Artificial_Intelligence,
+        uca:subject_Machine_Learning ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS301,
+        uca:course_MTH301 ;
+    uca:offeredInProgram uca:program_BSAI,
+        uca:program_BSCS ;
+    uca:recommendedSemester 5 .
+
+uca:course_CS502 a uca:AdvancedCourse,
+        uca:CoreCourse ;
+    rdfs:label "CS502 Machine Learning"@en ;
+    uca:belongsToDepartment uca:dept_Department_of_Artificial_Intelligence ;
+    uca:courseCode "CS502" ;
+    uca:courseTitle "Machine Learning" ;
+    uca:coversSubject uca:subject_Artificial_Intelligence,
+        uca:subject_Data_Science,
+        uca:subject_Machine_Learning ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_CS501,
+        uca:course_MTH201,
+        uca:course_MTH301 ;
+    uca:offeredInProgram uca:program_BSAI,
+        uca:program_BSCS ;
+    uca:recommendedSemester 5 .
+
+uca:course_MTH301 a uca:CoreCourse ;
+    rdfs:label "MTH301 Probability and Statistics"@en ;
+    uca:belongsToDepartment uca:dept_Department_of_Mathematics ;
+    uca:courseCode "MTH301" ;
+    uca:courseTitle "Probability and Statistics" ;
+    uca:coversSubject uca:subject_Data_Science,
+        uca:subject_Mathematics ;
+    uca:creditHours 3 ;
+    uca:hasPrerequisite uca:course_MTH101 ;
+    uca:offeredInProgram uca:program_BSAI,
+        uca:program_BSCS ;
+    uca:recommendedSemester 3 .
+
+uca:subject_Mathematics a uca:Subject ;
+    rdfs:label "Mathematics"@en .
+
+uca:subject_Programming a uca:Subject ;
+    rdfs:label "Programming"@en .
+
+uca:Department a owl:Class ;
+    rdfs:label "Department"@en ;
+    rdfs:comment "An academic department offering courses."@en .
+
+uca:Program a owl:Class ;
+    rdfs:label "Program"@en ;
+    rdfs:comment "A degree program such as BS Artificial Intelligence."@en .
+
+uca:subject_Data_Science a uca:Subject ;
+    rdfs:label "Data Science"@en .
+
+uca:subject_Software_Engineering a uca:Subject ;
+    rdfs:label "Software Engineering"@en .
+
+uca:subject_Machine_Learning a uca:Subject ;
+    rdfs:label "Machine Learning"@en .
+
+uca:ElectiveCourse a owl:Class ;
+    rdfs:label "Elective Course"@en ;
+    rdfs:comment "An optional course a student may choose."@en ;
+    rdfs:subClassOf uca:Course .
+
+uca:subject_Artificial_Intelligence a uca:Subject ;
+    rdfs:label "Artificial Intelligence"@en .
+
+uca:dept_Department_of_Computer_Science a uca:Department ;
+    rdfs:label "Department of Computer Science"@en .
+
+uca:dept_Department_of_Artificial_Intelligence a uca:Department ;
+    rdfs:label "Department of Artificial Intelligence"@en .
+
+uca:AdvancedCourse a owl:Class ;
+    rdfs:label "Advanced Course"@en ;
+    rdfs:comment "A course recommended for semester 5 or later. RDFS inference classifies every AdvancedCourse individual as a Course."@en ;
+    rdfs:subClassOf uca:Course .
+
+uca:Course a owl:Class ;
+    rdfs:label "Course"@en ;
+    rdfs:comment "A university course that a student may enroll in."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty uca:recommendedSemester ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom uca:Course ;
+            owl:onProperty uca:hasPrerequisite ],
+        [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty uca:creditHours ],
+        [ a owl:Restriction ;
+            owl:onProperty uca:belongsToDepartment ;
+            owl:someValuesFrom uca:Department ] .
+
+uca:program_BSCS a uca:Program ;
+    rdfs:label "BS Computer Science"@en .
+
+uca:CoreCourse a owl:Class ;
+    rdfs:label "Core Course"@en ;
+    rdfs:comment "A compulsory course in a program."@en ;
+    rdfs:subClassOf uca:Course ;
+    owl:disjointWith uca:ElectiveCourse .
+
+uca:Subject a owl:Class ;
+    rdfs:label "Subject"@en ;
+    rdfs:comment "A subject area a course covers, e.g. Machine Learning."@en .
+
+uca:program_BSAI a uca:Program ;
+    rdfs:label "BS Artificial Intelligence"@en .
+

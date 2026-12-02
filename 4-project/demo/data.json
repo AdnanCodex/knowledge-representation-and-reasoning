@@ -1,0 +1,621 @@
+{
+  "courses": [
+    {
+      "code": "CS101",
+      "title": "Programming Fundamentals",
+      "credit_hours": 3,
+      "recommended_semester": 1,
+      "department": "Department of Computer Science",
+      "programs": [
+        "BS Artificial Intelligence",
+        "BS Computer Science"
+      ],
+      "prerequisites": [],
+      "subjects": [
+        "Programming",
+        "Software Engineering"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "CS102",
+      "title": "Introduction to Computing",
+      "credit_hours": 2,
+      "recommended_semester": 1,
+      "department": "Department of Computer Science",
+      "programs": [
+        "BS Artificial Intelligence",
+        "BS Computer Science"
+      ],
+      "prerequisites": [],
+      "subjects": [
+        "Computing Fundamentals",
+        "Programming"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "MTH101",
+      "title": "Calculus I",
+      "credit_hours": 3,
+      "recommended_semester": 1,
+      "department": "Department of Mathematics",
+      "programs": [
+        "BS Artificial Intelligence",
+        "BS Computer Science"
+      ],
+      "prerequisites": [],
+      "subjects": [
+        "Mathematics"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "CS201",
+      "title": "Object-Oriented Programming",
+      "credit_hours": 3,
+      "recommended_semester": 2,
+      "department": "Department of Computer Science",
+      "programs": [
+        "BS Artificial Intelligence",
+        "BS Computer Science"
+      ],
+      "prerequisites": [
+        "CS101"
+      ],
+      "subjects": [
+        "Programming",
+        "Software Engineering"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "MTH201",
+      "title": "Linear Algebra",
+      "credit_hours": 3,
+      "recommended_semester": 2,
+      "department": "Department of Mathematics",
+      "programs": [
+        "BS Artificial Intelligence",
+        "BS Computer Science"
+      ],
+      "prerequisites": [
+        "MTH101"
+      ],
+      "subjects": [
+        "Mathematics",
+        "Machine Learning"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "CS202",
+      "title": "Discrete Structures",
+      "credit_hours": 3,
+      "recommended_semester": 2,
+      "department": "Department of Computer Science",
+      "programs": [
+        "BS Artificial Intelligence",
+        "BS Computer Science"
+      ],
+      "prerequisites": [
+        "MTH101"
+      ],
+      "subjects": [
+        "Mathematics",
+        "Algorithms"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "CS301",
+      "title": "Data Structures and Algorithms",
+      "credit_hours": 3,
+      "recommended_semester": 3,
+      "department": "Department of Computer Science",
+      "programs": [
+        "BS Artificial Intelligence",
+        "BS Computer Science"
+      ],
+      "prerequisites": [
+        "CS201",
+        "CS202"
+      ],
+      "subjects": [
+        "Algorithms",
+        "Programming"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "MTH301",
+      "title": "Probability and Statistics",
+      "credit_hours": 3,
+      "recommended_semester": 3,
+      "department": "Department of Mathematics",
+      "programs": [
+        "BS Artificial Intelligence",
+        "BS Computer Science"
+      ],
+      "prerequisites": [
+        "MTH101"
+      ],
+      "subjects": [
+        "Mathematics",
+        "Data Science"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "CS302",
+      "title": "Database Systems",
+      "credit_hours": 3,
+      "recommended_semester": 3,
+      "department": "Department of Computer Science",
+      "programs": [
+        "BS Artificial Intelligence",
+        "BS Computer Science"
+      ],
+      "prerequisites": [
+        "CS201"
+      ],
+      "subjects": [
+        "Databases",
+        "Data Science"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "CS303",
+      "title": "Computer Networks",
+      "credit_hours": 3,
+      "recommended_semester": 4,
+      "department": "Department of Computer Science",
+      "programs": [
+        "BS Artificial Intelligence",
+        "BS Computer Science"
+      ],
+      "prerequisites": [
+        "CS301"
+      ],
+      "subjects": [
+        "Networks",
+        "Cybersecurity"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "CS401",
+      "title": "Operating Systems",
+      "credit_hours": 3,
+      "recommended_semester": 4,
+      "department": "Department of Computer Science",
+      "programs": [
+        "BS Artificial Intelligence",
+        "BS Computer Science"
+      ],
+      "prerequisites": [
+        "CS301"
+      ],
+      "subjects": [
+        "Operating Systems",
+        "Software Engineering"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "CS402",
+      "title": "Theory of Automata",
+      "credit_hours": 3,
+      "recommended_semester": 4,
+      "department": "Department of Computer Science",
+      "programs": [
+        "BS Artificial Intelligence",
+        "BS Computer Science"
+      ],
+      "prerequisites": [
+        "CS202"
+      ],
+      "subjects": [
+        "Algorithms",
+        "Artificial Intelligence"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "CS403",
+      "title": "Software Engineering",
+      "credit_hours": 3,
+      "recommended_semester": 4,
+      "department": "Department of Computer Science",
+      "programs": [
+        "BS Artificial Intelligence",
+        "BS Computer Science"
+      ],
+      "prerequisites": [
+        "CS201",
+        "CS302"
+      ],
+      "subjects": [
+        "Software Engineering"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "CS501",
+      "title": "Artificial Intelligence",
+      "credit_hours": 3,
+      "recommended_semester": 5,
+      "department": "Department of Artificial Intelligence",
+      "programs": [
+        "BS Artificial Intelligence",
+        "BS Computer Science"
+      ],
+      "prerequisites": [
+        "CS301",
+        "MTH301"
+      ],
+      "subjects": [
+        "Artificial Intelligence",
+        "Machine Learning"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "CS502",
+      "title": "Machine Learning",
+      "credit_hours": 3,
+      "recommended_semester": 5,
+      "department": "Department of Artificial Intelligence",
+      "programs": [
+        "BS Artificial Intelligence",
+        "BS Computer Science"
+      ],
+      "prerequisites": [
+        "CS501",
+        "MTH201",
+        "MTH301"
+      ],
+      "subjects": [
+        "Machine Learning",
+        "Data Science",
+        "Artificial Intelligence"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "CS503",
+      "title": "Data Mining",
+      "credit_hours": 3,
+      "recommended_semester": 5,
+      "department": "Department of Artificial Intelligence",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "CS302",
+        "MTH301"
+      ],
+      "subjects": [
+        "Data Science",
+        "Machine Learning"
+      ],
+      "category": "Elective"
+    },
+    {
+      "code": "CS601",
+      "title": "Deep Learning",
+      "credit_hours": 3,
+      "recommended_semester": 6,
+      "department": "Department of Artificial Intelligence",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "CS502"
+      ],
+      "subjects": [
+        "Deep Learning",
+        "Machine Learning",
+        "Artificial Intelligence"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "CS602",
+      "title": "Natural Language Processing",
+      "credit_hours": 3,
+      "recommended_semester": 6,
+      "department": "Department of Artificial Intelligence",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "CS502",
+        "CS402"
+      ],
+      "subjects": [
+        "Natural Language Processing",
+        "Artificial Intelligence"
+      ],
+      "category": "Elective"
+    },
+    {
+      "code": "CS603",
+      "title": "Computer Vision",
+      "credit_hours": 3,
+      "recommended_semester": 6,
+      "department": "Department of Artificial Intelligence",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "CS502",
+        "MTH201"
+      ],
+      "subjects": [
+        "Computer Vision",
+        "Artificial Intelligence"
+      ],
+      "category": "Elective"
+    },
+    {
+      "code": "CS604",
+      "title": "Knowledge Representation and Reasoning",
+      "credit_hours": 3,
+      "recommended_semester": 6,
+      "department": "Department of Artificial Intelligence",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "CS501",
+        "CS402"
+      ],
+      "subjects": [
+        "Knowledge Representation",
+        "Artificial Intelligence"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "CS701",
+      "title": "Generative AI",
+      "credit_hours": 3,
+      "recommended_semester": 7,
+      "department": "Department of Artificial Intelligence",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "CS601"
+      ],
+      "subjects": [
+        "Generative AI",
+        "Deep Learning"
+      ],
+      "category": "Elective"
+    },
+    {
+      "code": "CS702",
+      "title": "Reinforcement Learning",
+      "credit_hours": 3,
+      "recommended_semester": 7,
+      "department": "Department of Artificial Intelligence",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "CS502",
+        "MTH301"
+      ],
+      "subjects": [
+        "Reinforcement Learning",
+        "Machine Learning"
+      ],
+      "category": "Elective"
+    },
+    {
+      "code": "CS703",
+      "title": "Big Data Analytics",
+      "credit_hours": 3,
+      "recommended_semester": 7,
+      "department": "Department of Artificial Intelligence",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "CS503",
+        "CS302"
+      ],
+      "subjects": [
+        "Data Science",
+        "Big Data"
+      ],
+      "category": "Elective"
+    },
+    {
+      "code": "CS704",
+      "title": "Cyber Security",
+      "credit_hours": 3,
+      "recommended_semester": 7,
+      "department": "Department of Computer Science",
+      "programs": [
+        "BS Artificial Intelligence",
+        "BS Computer Science"
+      ],
+      "prerequisites": [
+        "CS401",
+        "CS303"
+      ],
+      "subjects": [
+        "Cybersecurity",
+        "Networks"
+      ],
+      "category": "Elective"
+    },
+    {
+      "code": "CS801",
+      "title": "AI Agents and Intelligent Systems",
+      "credit_hours": 3,
+      "recommended_semester": 8,
+      "department": "Department of Artificial Intelligence",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "CS604",
+        "CS601"
+      ],
+      "subjects": [
+        "AI Agents",
+        "Generative AI",
+        "Artificial Intelligence"
+      ],
+      "category": "Elective"
+    },
+    {
+      "code": "CS802",
+      "title": "Final Year Project",
+      "credit_hours": 6,
+      "recommended_semester": 8,
+      "department": "Department of Artificial Intelligence",
+      "programs": [
+        "BS Artificial Intelligence",
+        "BS Computer Science"
+      ],
+      "prerequisites": [
+        "CS403",
+        "CS501"
+      ],
+      "subjects": [
+        "Software Engineering",
+        "Artificial Intelligence"
+      ],
+      "category": "Core"
+    },
+    {
+      "code": "CS803",
+      "title": "Robotics",
+      "credit_hours": 3,
+      "recommended_semester": 8,
+      "department": "Department of Artificial Intelligence",
+      "programs": [
+        "BS Artificial Intelligence"
+      ],
+      "prerequisites": [
+        "CS501",
+        "MTH201"
+      ],
+      "subjects": [
+        "Robotics",
+        "Artificial Intelligence"
+      ],
+      "category": "Elective"
+    }
+  ],
+  "students": [
+    {
+      "completed_courses": [],
+      "current_semester": 1,
+      "name": "Ayesha Khan",
+      "scenario": "Fresh student: nothing completed yet. Only no-prerequisite courses are eligible.",
+      "student_id": "BSAI-2026-001"
+    },
+    {
+      "completed_courses": [
+        "CS101",
+        "CS102",
+        "MTH101",
+        "CS201",
+        "MTH201",
+        "CS202",
+        "CS301",
+        "MTH301",
+        "CS302"
+      ],
+      "current_semester": 4,
+      "name": "Ali Raza",
+      "scenario": "Mid-program AI-track student: semesters 1-3 complete. Machine Learning is blocked by CS501; Deep Learning shows transitive missing prerequisites.",
+      "student_id": "BSAI-2024-017"
+    },
+    {
+      "completed_courses": [
+        "CS101",
+        "MTH101",
+        "CS201",
+        "CS502"
+      ],
+      "current_semester": 5,
+      "name": "Bilal Ahmed",
+      "scenario": "Broken completion record: CS502 is marked completed although its prerequisites CS501, MTH201 and MTH301 are missing. The system must warn, not silently trust the record.",
+      "student_id": "BSAI-2023-042"
+    },
+    {
+      "completed_courses": [
+        "CS101",
+        "CS102",
+        "MTH101"
+      ],
+      "current_semester": 8,
+      "name": "Fatima Noor",
+      "scenario": "Long prerequisite chain: Generative AI (CS701) needs a 6-semester prerequisite chain but only semester 8 remains, so it is blocked with earliest reachable semester 13.",
+      "student_id": "BSAI-2022-009"
+    },
+    {
+      "completed_courses": [
+        "CS101",
+        "CS102",
+        "MTH101",
+        "CS201",
+        "MTH201",
+        "CS202",
+        "CS301",
+        "MTH301",
+        "CS302",
+        "CS303",
+        "CS401",
+        "CS402",
+        "CS403",
+        "CS501",
+        "CS502",
+        "CS503",
+        "CS601",
+        "CS602",
+        "CS603",
+        "CS604",
+        "CS701",
+        "CS702",
+        "CS703",
+        "CS704"
+      ],
+      "current_semester": 8,
+      "name": "Hassan Tariq",
+      "scenario": "Final-semester student: semesters 1-7 complete. Only CS801, CS802 and CS803 remain, and all three are eligible.",
+      "student_id": "BSAI-2022-003"
+    }
+  ],
+  "subjects": [
+    "AI Agents",
+    "Algorithms",
+    "Artificial Intelligence",
+    "Big Data",
+    "Computer Vision",
+    "Computing Fundamentals",
+    "Cybersecurity",
+    "Data Science",
+    "Databases",
+    "Deep Learning",
+    "Generative AI",
+    "Knowledge Representation",
+    "Machine Learning",
+    "Mathematics",
+    "Natural Language Processing",
+    "Networks",
+    "Operating Systems",
+    "Programming",
+    "Reinforcement Learning",
+    "Robotics",
+    "Software Engineering"
+  ]
+}

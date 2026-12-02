@@ -1,0 +1,81 @@
+[
+  {
+    "completed_courses": [],
+    "current_semester": 1,
+    "name": "Ayesha Khan",
+    "scenario": "Fresh student: nothing completed yet. Only no-prerequisite courses are eligible.",
+    "student_id": "BSAI-2026-001"
+  },
+  {
+    "completed_courses": [
+      "CS101",
+      "CS102",
+      "MTH101",
+      "CS201",
+      "MTH201",
+      "CS202",
+      "CS301",
+      "MTH301",
+      "CS302"
+    ],
+    "current_semester": 4,
+    "name": "Ali Raza",
+    "scenario": "Mid-program AI-track student: semesters 1-3 complete. Machine Learning is blocked by CS501; Deep Learning shows transitive missing prerequisites.",
+    "student_id": "BSAI-2024-017"
+  },
+  {
+    "completed_courses": [
+      "CS101",
+      "MTH101",
+      "CS201",
+      "CS502"
+    ],
+    "current_semester": 5,
+    "name": "Bilal Ahmed",
+    "scenario": "Broken completion record: CS502 is marked completed although its prerequisites CS501, MTH201 and MTH301 are missing. The system must warn, not silently trust the record.",
+    "student_id": "BSAI-2023-042"
+  },
+  {
+    "completed_courses": [
+      "CS101",
+      "CS102",
+      "MTH101"
+    ],
+    "current_semester": 8,
+    "name": "Fatima Noor",
+    "scenario": "Long prerequisite chain: Generative AI (CS701) needs a 6-semester prerequisite chain but only semester 8 remains, so it is blocked with earliest reachable semester 13.",
+    "student_id": "BSAI-2022-009"
+  },
+  {
+    "completed_courses": [
+      "CS101",
+      "CS102",
+      "MTH101",
+      "CS201",
+      "MTH201",
+      "CS202",
+      "CS301",
+      "MTH301",
+      "CS302",
+      "CS303",
+      "CS401",
+      "CS402",
+      "CS403",
+      "CS501",
+      "CS502",
+      "CS503",
+      "CS601",
+      "CS602",
+      "CS603",
+      "CS604",
+      "CS701",
+      "CS702",
+      "CS703",
+      "CS704"
+    ],
+    "current_semester": 8,
+    "name": "Hassan Tariq",
+    "scenario": "Final-semester student: semesters 1-7 complete. Only CS801, CS802 and CS803 remain, and all three are eligible.",
+    "student_id": "BSAI-2022-003"
+  }
+]

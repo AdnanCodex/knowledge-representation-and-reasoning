@@ -1,5 +1,5 @@
-__pycache__/
-*.pyc
 .venv/
-venv/
-.streamlit/secrets.toml
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
