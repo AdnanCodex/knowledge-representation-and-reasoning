@@ -34,7 +34,7 @@ OWL ontologies, description logic, the HermiT reasoner, SPARQL, and open world v
 
 **Part 4: Project** (`4-project/`)
 
-CourseCompass, the Smart University Course Advisor. It has the knowledge base in Prolog, Protégé OWL and FOL, a SQL database, a reasoning engine in JavaScript, the web app and the Windows app.
+CourseCompass, the Smart University Course Advisor. It has the knowledge base in Prolog and Protégé OWL, a SQL database, the web app and the Windows app.
 
 One thing I liked in this course is that the same knowledge can be written in different ways. For example, "every human is mortal" can be written in FOL, as a Prolog rule `mortal(X) :- human(X).`, or in OWL as `Human ⊑ Mortal`. The meaning is the same, only the representation changes.
 
