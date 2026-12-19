@@ -1,31 +1,42 @@
-# CourseCompass — Smart University Course Advisor
+# CourseCompass
 
-A Knowledge Representation and Reasoning (KRR) project by **Muhammad Adnan**.
-CourseCompass answers *"Can I take this course?"* by logical inference over a
-prerequisite knowledge base — every verdict comes with its exact reason and a
-step-by-step proof. No machine learning, no guesswork.
+CourseCompass is a Smart University Course Advisor. I built it for my Knowledge Representation and Reasoning course.
 
-- **Live web app:** https://coursecompass-psi.vercel.app
-- **Windows app:** download `CourseCompass-Setup.exe` from the
-  [Releases page](https://github.com/AdnanCodex/knowledge-representation-and-reasoning/releases/tag/coursecompass-v1.0)
-  — single-file installer, per-user, no admin needed
-  (SmartScreen: **More info → Run anyway**)
+The idea is simple. A student picks a course and asks, can I take this course? The app checks the prerequisites and gives a clear answer with the reason. It also shows which courses are ready to take, which ones are still locked, and what a course will unlock later.
 
-## Features
+There is no machine learning in it. Everything works on facts and rules, the same way we studied in class.
 
-- **Home** — short summary of all screens: progress, courses ready to take
-  now, and a course map with nodes and prerequisite arrows
-  (green = done, orange = ready, grey = locked)
-- **Students** — progress tracking, course-name/code toggle, PDF report,
-  backup download and student import
-- **All Courses** — compact table with Semester / Status / Type dropdown
-  filters and prerequisite-link management; course data is edited only
-  from this screen
-- **Check a Course** — full-width Query → Prediction: *Can I take it? /
-  Missing prerequisites? / Recommend courses / What does it unlock?* —
-  with ranked recommendations and a concise proof for every answer
-- All data is stored in the browser database (IndexedDB) with Undo, and
-  moves between devices through Download backup → Restore backup
+You can try it here: https://coursecompass-psi.vercel.app
+
+For Windows, download `CourseCompass-Setup.exe` from the [Releases page](https://github.com/AdnanCodex/knowledge-representation-and-reasoning/releases/tag/coursecompass-v1.0). It is one setup file. Double click it and the app installs like normal software. Windows may show a SmartScreen warning because the app is not signed. Click "More info" and then "Run anyway".
+
+## What the app does
+
+The Home screen gives a short summary. It shows the student progress, the courses ready to take now, and a course map. On the map, green means done, orange means ready, and grey means locked. Arrows show which course comes before which.
+
+On the Students screen you can add students and mark the courses they have completed. You can also download a PDF report for a student. There is a switch to show course names or course codes, whichever you prefer.
+
+The All Courses screen has a table of all courses. You can filter by semester, status and type using the dropdowns. Course data can only be changed from this screen. I kept this rule so the data does not get edited by mistake from somewhere else.
+
+The Check a Course screen is where the reasoning happens. You select a question like "Can I take this course?" or "Recommend courses", press Predict, and the answer comes with a step by step proof. So the student can see exactly why a course is allowed or blocked.
+
+All data is saved inside the browser using IndexedDB, so it stays there when you open the app again. If you want to move data to another device, download the backup from the Students screen and restore it on the other side.
+
+## How I made it
+
+I kept the same data in different forms because that is what this course is about. The sample data has 27 courses, 39 prerequisite links and 5 students.
+
+In the `knowledge-base/prolog` folder, courses and prerequisites are written as facts. The rules check things like missing prerequisites and whether a course can be taken. A course is allowed when none of its required prerequisites are missing. This is negation as failure, which we also covered in the Prolog part of the course.
+
+In the `knowledge-base/protege` folder there is an OWL ontology. It has Course and Student classes and a `hasPrerequisite` property. This property is transitive, so when you run a reasoner in Protégé, it finds the full prerequisite chain on its own.
+
+The `knowledge-base/fol` folder has the same rules written in First Order Logic.
+
+The `database` folder has the SQL schema and the sample data. The tables are students, courses, prerequisites and student_progress. In the actual web and Windows app, this same data is stored in IndexedDB, so the app works offline and does not need a server.
+
+The `reasoning-engine` folder has the rules written in JavaScript. This is what the app actually runs. One file does the checking and ranking, and the other file builds the proof text that the app shows.
+
+The `web` folder is the website that is deployed on Vercel. The `desktop` folder is the Windows app. It is the same website running in its own window using Electron, and `installer.nsi` is the script that makes the single setup file.
 
 ## Folder structure
 
@@ -34,88 +45,57 @@ step-by-step proof. No machine learning, no guesswork.
 ├── README.md
 ├── knowledge-base/
 │   ├── fol/
-│   │   └── rules-fol.md            Rules R1–R8 in First Order Logic
+│   │   └── rules-fol.md
 │   ├── prolog/
-│   │   ├── courses.pl              Course facts (27 courses)
-│   │   ├── prerequisites.pl        Prerequisite facts (39 links)
-│   │   ├── rules.pl                Inference rules R1–R8
-│   │   └── queries.pl              Student facts + sample queries
+│   │   ├── courses.pl
+│   │   ├── prerequisites.pl
+│   │   ├── rules.pl
+│   │   └── queries.pl
 │   └── protege/
-│       ├── coursecompass.owl       OWL ontology for Protégé
-│       └── ontology-notes.md       Classes and properties explained
+│       ├── coursecompass.owl
+│       └── ontology-notes.md
 ├── database/
-│   ├── schema.sql                  Tables: students, courses,
-│   │                               prerequisites, student_progress
-│   ├── seed-data.sql               Sample data (27 courses, 5 students)
-│   └── database-notes.md           How the app stores the same data
+│   ├── schema.sql
+│   ├── seed-data.sql
+│   └── database-notes.md
 ├── reasoning-engine/
-│   ├── engine.js                   Executable rules R1–R8
-│   └── proof.js                    Step-by-step proof builder
+│   ├── engine.js
+│   └── proof.js
 ├── web/
-│   ├── index.html                  Website (deployed on Vercel)
+│   ├── index.html
 │   ├── manifest.webmanifest
-│   ├── icons/                      App icons (192 / 512)
+│   ├── icons/
 │   ├── robots.txt
 │   ├── sitemap.xml
 │   └── vercel.json
 ├── desktop/
-│   ├── main.js                     Windows app window (Electron)
+│   ├── main.js
 │   ├── package.json
-│   ├── installer.nsi               Single Setup.exe installer script
-│   └── README.md                   Download and rebuild notes
+│   ├── installer.nsi
+│   └── README.md
 └── docs/
-    ├── viva-prep.md                Viva questions and demo flow
-    ├── design-notes.md             Design decisions
-    └── user-guide.md               How to use the app
+    ├── viva-prep.md
+    ├── design-notes.md
+    └── user-guide.md
 ```
 
-## How each part works
+## Running it yourself
 
-The same 27 courses and 39 prerequisite links exist identically in every
-representation, so the project shows one knowledge base in four forms:
+For the web version, just open the live link given above. You can also open `web/index.html` directly in a browser.
 
-- **Prolog** (`knowledge-base/prolog/`) — courses and prerequisites are
-  facts; eligibility, missing prerequisites, recommendations and unlocks
-  are rules. Eligibility is negation as failure: a course can be taken
-  when no required prerequisite is missing.
-- **Protégé / OWL** (`knowledge-base/protege/`) — `Course` and `Student`
-  classes with a transitive `hasPrerequisite` property, so a reasoner
-  (HermiT/Pellet) infers the full prerequisite chain by itself.
-- **First Order Logic** (`knowledge-base/fol/`) — the same rules R1–R8
-  written in formal FOL notation.
-- **Database** (`database/`) — the relational form of the data. In the
-  shipped web and Windows app the same records live in IndexedDB, so
-  everything works offline with no server.
-- **Reasoning engine** (`reasoning-engine/`) — rules R1–R8 in JavaScript:
-  transitive prerequisites, missing, eligible/locked, semester fit,
-  unlock value, core priority, broken-record detection, and ranking.
-  `proof.js` turns each inference into the step-by-step explanation the
-  app shows.
-- **Web** (`web/`) — the white/orange website, deployed on Vercel at the
-  live link above.
-- **Windows app** (`desktop/`) — the same website in its own Electron
-  window, installed by the single-file `CourseCompass-Setup.exe` from
-  the Releases page. Data persists on the laptop; PDF and backup
-  downloads get a Save dialog.
+For the Windows version, download the setup file from the Releases page and run it. If you want to build it yourself, the steps are in `desktop/README.md`.
 
-## Run / build
+To try the database, run these two commands:
 
-- **Web:** open the [live link](https://coursecompass-psi.vercel.app),
-  or open `web/index.html` in a browser.
-- **Windows:** download and run `CourseCompass-Setup.exe` from the
-  [Releases page](https://github.com/AdnanCodex/knowledge-representation-and-reasoning/releases/tag/coursecompass-v1.0).
-  To rebuild it, see [`desktop/README.md`](desktop/README.md).
-- **Database:**
-  ```bash
-  sqlite3 coursecompass.db < database/schema.sql
-  sqlite3 coursecompass.db < database/seed-data.sql
-  ```
-- **Prolog:** load `knowledge-base/prolog/courses.pl`,
-  `prerequisites.pl`, `rules.pl` and `queries.pl` in SWI-Prolog, then run
-  the sample queries in `queries.pl`.
-- **Ontology:** open `knowledge-base/protege/coursecompass.owl` in
-  Protégé and start a reasoner to see the inferred prerequisite chains.
+```bash
+sqlite3 coursecompass.db < database/schema.sql
+sqlite3 coursecompass.db < database/seed-data.sql
+```
 
-## Author
+To try the Prolog part, load the four files in `knowledge-base/prolog` in SWI-Prolog and run the sample queries from `queries.pl`.
 
-**Muhammad Adnan** — BS Artificial Intelligence, Hazara University, Mansehra
+To see the ontology, open `knowledge-base/protege/coursecompass.owl` in Protégé and start the reasoner.
+
+## Creator
+
+Created by Muhammad Adnan, BS Artificial Intelligence student at Hazara University, Mansehra.
