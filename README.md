@@ -8,7 +8,7 @@ The topics covered are First Order Logic, Prolog, OWL ontologies in Protégé, a
 
 CourseCompass is a Smart University Course Advisor. A student can check if they can take a course, see which prerequisites are missing, and get recommendations for the next semester. Every answer comes with a reason and a step by step proof.
 
-It does not use machine learning. The answers come from facts and rules. The same data is written in Prolog, in an OWL ontology, in First Order Logic, and in a SQL database with 27 courses, 39 prerequisite links and 5 students.
+It does not use machine learning. The answers come from facts and rules. The same data is written in Prolog, in an OWL ontology, and in a SQL database with 27 courses, 39 prerequisite links and 5 students.
 
 Live website: https://coursecompass-psi.vercel.app
 
