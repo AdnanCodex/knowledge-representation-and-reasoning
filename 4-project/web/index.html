@@ -215,7 +215,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--orange2)
 .row{display:flex;gap:9px;flex-wrap:wrap;align-items:flex-end}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .chips,.tapchips{display:flex;flex-wrap:wrap;gap:7px}
-.chip,.tapchip{position:relative;overflow:hidden;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;min-height:44px;transition:border-color .15s,color .15s,background .15s}
+.chip,.tapchip{display:inline-flex;align-items:center;position:relative;overflow:hidden;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;min-height:44px;transition:border-color .15s,color .15s,background .15s}
 .chip:hover,.tapchip:hover{border-color:var(--orange2);color:var(--deep)}
 .tapchip.on{background:var(--green);color:#fff;border-color:var(--green);animation:pop .3s ease}
 .tapchip.pre.on{background:var(--orange);border-color:var(--orange)}
@@ -1654,6 +1654,8 @@ function profile(){ const s=curStudent();
   return { student_id:s.student_id, name:s.name, current_semester:s.current_semester,
            completed_courses:[...completedSet()] }; }
 function setStudentCompleted(code,val){
+  /* Student record changes only from the Students screen. */
+  if(!guardStudentEdit()) return;
   const s=curStudent(), set=new Set(s.completed_courses);
   val?set.add(code):set.delete(code);
   s.completed_courses=[...set]; save();
@@ -1826,12 +1828,21 @@ function setupMotion(){
   },{ passive:true });
 }
 
-/* Restriction: course data changes only on the All Courses screen */
+/* Restriction: course data changes only on the All Courses screen,
+   and the student record (done courses included) only on Students.
+   Home and Check a Course are read-only: query response only. */
 function canEditCourses(){ const v=$("view-courses"); return !!(v&&v.classList.contains("on")); }
 function guardCourseEdit(){
   if(canEditCourses()) return true;
   toast("Locked: course data can only be changed from All Courses.");
   showView("courses");
+  return false;
+}
+function canEditStudents(){ const v=$("view-students"); return !!(v&&v.classList.contains("on")); }
+function guardStudentEdit(){
+  if(canEditStudents()) return true;
+  toast("Locked: the student record can only be changed from Students.");
+  showView("students");
   return false;
 }
 
@@ -1927,7 +1938,7 @@ function renderHome(result){
     ? `<div class="suggested"><b>Best load for one semester:</b><span class="codes">${result.suggested_load.map(a=>esc(a.course.code)).join(" · ")}</span><span class="small">${result.suggested_credits} credits total</span></div>`
     : "";
   $("readyList").innerHTML=result.eligible.length
-    ? `<div class="readygrid">${result.eligible.slice(0,READY_CAP).map((a,i)=>`<div class="readycard" style="animation-delay:${Math.min(i,10)*0.07}s"><span class="rank"><span class="readydot" aria-hidden="true"></span>Choice #${a.rank}</span><div class="rcode">${esc(a.course.code)}</div><div class="rtitle">${esc(a.course.title)}</div><div class="rmeta">Semester ${a.course.recommended_semester} · ${a.course.credit_hours} credits · ${esc(a.course.category)}<br>Opens ${a.unlock_value} later course(s)</div><div class="rbtns"><button class="btn small" data-ready="${esc(a.course.code)}">See details</button><button class="btn ghost small" data-readydone="${esc(a.course.code)}">✓ Mark done</button></div></div>`).join("")}</div>`
+    ? `<div class="readygrid">${result.eligible.slice(0,READY_CAP).map((a,i)=>`<div class="readycard" style="animation-delay:${Math.min(i,10)*0.07}s"><span class="rank"><span class="readydot" aria-hidden="true"></span>Choice #${a.rank}</span><div class="rcode">${esc(a.course.code)}</div><div class="rtitle">${esc(a.course.title)}</div><div class="rmeta">Semester ${a.course.recommended_semester} · ${a.course.credit_hours} credits · ${esc(a.course.category)}<br>Opens ${a.unlock_value} later course(s)</div><div class="rbtns"><button class="btn small" data-ready="${esc(a.course.code)}">See details</button></div></div>`).join("")}</div>`
     : !courses.length
     ? `<div class="emptybox"><b>The map is empty.</b> Add the first course from All Courses — ready courses will appear here.</div>`
     : result.completed.length===courses.length
@@ -1938,10 +1949,6 @@ function renderHome(result){
   document.querySelectorAll("[data-ready]").forEach(b=>b.onclick=()=>{
     selected=b.dataset.ready; showTriples=false; render();
     scrollEl($("nodeCard")); });
-  document.querySelectorAll("[data-readydone]").forEach(b=>b.onclick=()=>{
-    setStudentCompleted(b.dataset.readydone,true);
-    toast(`${b.dataset.readydone} marked done for ${curStudent().name}.`);
-    render(); renderPrediction(); });
   const hdr=$("homeDoneReport"); if(hdr) hdr.onclick=downloadReport;
   $("graphBox").innerHTML=(!courses.length?graphSvg(result)
     :(mapMQ&&mapMQ.matches?mobileMapHtml(result):graphSvg(result)))
@@ -2070,15 +2077,13 @@ function renderNode(result){
     <div class="tapchips">${desc.length?desc.map(chip).join(""):`<span class="small">Nothing yet</span>`}</div>
     <div class="nreason">${esc(a.reasons[0]||"")}</div>
     <div class="row" style="margin-top:12px">
-      <button class="btn small" id="n_done">${a.status==="completed"?"Undo — not done":"✓ Mark as done"}</button>
-      <button class="btn ghost small" id="n_query">Check this course</button>
+      <button class="btn small" id="n_query">Check this course</button>
       <button class="btn ghost small" id="n_edit">Edit in All Courses</button>
       <button class="btn ghost small" id="n_triples">${showTriples?"Hide technical details":"Technical details (triples)"}</button>
     </div>
     ${showTriples?`<div class="triples">${triplesFor(courses,c.code).map(esc).join("<br>")}</div>`:""}`;
   panel.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{ selected=b.dataset.jump; render(); });
   $("n_close").onclick=()=>{ selected=null; render(); };
-  $("n_done").onclick=()=>{ setStudentCompleted(selected,!completedSet().has(selected)); render(); renderPrediction(); };
   $("n_edit").onclick=()=>{ showView("courses"); startEdit(c); };
   $("n_query").onclick=()=>{ setQuestion("eligible"); userPickedCourse=true; $("q_course").value=selected; showView("check"); runCheck(); };
   $("n_triples").onclick=()=>{ showTriples=!showTriples; renderNode(result); };
@@ -2241,7 +2246,6 @@ function renderCourses(result){
         <td class="tnum" data-label="Opens">${descendantsOf(courses,c.code).size}</td>
         <td data-label="Status"><span class="pill p-${a.status}">${statusLabel(a)}</span></td>
         <td class="tactcell"><div class="cacts">
-          <button class="actbtn${done.has(c.code)?" doneon":""}" data-act="done" data-code="${esc(c.code)}">${done.has(c.code)?"✓ Done":"Mark done"}</button>
           <button class="actbtn" data-act="edit" data-code="${esc(c.code)}">Edit</button>
           <button class="actbtn" data-act="dup" data-code="${esc(c.code)}">Copy</button>
           <button class="actbtn del" data-act="del" data-code="${esc(c.code)}">Delete</button>
@@ -2255,8 +2259,7 @@ function renderCourses(result){
   if(smb) smb.onclick=()=>{ courseRowLimit+=TABLE_PAGE; render(); };
   $("courseGroups").querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{
     const code=b.dataset.code, act=b.dataset.act, c=courses.find(x=>x.code===code);
-    if(act==="done"){ setStudentCompleted(code,!completedSet().has(code)); render(); renderPrediction(); }
-    else if(act==="edit"){ if(!guardCourseEdit()) return; startEdit(c); $("f_title").focus(); }
+    if(act==="edit"){ if(!guardCourseEdit()) return; startEdit(c); $("f_title").focus(); }
     else if(act==="dup"){
       if(!guardCourseEdit()) return;
       const mm=code.match(/^([A-Z]{2,4})(\d{3})$/); let nc=null;
@@ -2444,12 +2447,8 @@ function answerActions(code,extra){
   return `<div class="row" style="margin-top:14px">${extra||""}<button class="btn ghost small" data-ansmap="${esc(code)}">See on map</button></div>`;
 }
 function wireAnswerActions(box){
-  box.querySelectorAll("[data-ansdone]").forEach(b=>b.onclick=()=>{
-    setStudentCompleted(b.dataset.ansdone,true);
-    toast(`${b.dataset.ansdone} marked done for ${curStudent().name}.`);
-    render(); renderPrediction(); });
-  box.querySelectorAll("[data-done]").forEach(b=>b.onclick=()=>{
-    setStudentCompleted(b.dataset.done,true); render(); renderPrediction(); });
+  /* Read-only: Check only shows the query response. Clicking a course
+     here never marks it done and never changes the database. */
   box.querySelectorAll("[data-ansmap]").forEach(b=>b.onclick=()=>{
     selected=b.dataset.ansmap; showTriples=false; showView("home");
     scrollEl($("nodeCard")); });
@@ -2490,7 +2489,7 @@ function renderPrediction(){
           `${result.completed.length} done`,`${result.blocked.length} locked`,
           result.suggested_credits?`Best load ${result.suggested_credits} credits`:""]):"")
       +(result.eligible.length
-        ? `<div class="reclist">${result.eligible.slice(0,24).map(a=>`<div class="recrow${a.rank===1?" top":""}"><div class="recrank">#${a.rank}</div><div class="recbody"><div class="reccode">${esc(a.course.code)} — ${esc(a.course.title)}</div><div class="recmeta">${a.course.credit_hours} credits · Semester ${a.course.recommended_semester} · ${esc(a.course.category)} · Opens ${a.unlock_value} later course(s)</div><div class="recwhy">Why recommended: ${a.course.prerequisites.length?`previous course(s) done (${a.course.prerequisites.map(esc).join(", ")})`:"no previous course needed"} · ${a.semester_appropriate?`fits semester ${a.course.recommended_semester}`:`ahead of schedule (semester ${a.course.recommended_semester}), so ranked lower`}${a.course.category==="Core"?" · Core course, ranked before electives":""}.</div><div class="recbtns"><button class="btn ghost small" data-ansdone="${esc(a.course.code)}">✓ Mark done</button><button class="btn ghost small" data-anscheck="${esc(a.course.code)}">Check this course</button></div></div></div>`).join("")}</div>`
+        ? `<div class="reclist">${result.eligible.slice(0,24).map(a=>`<div class="recrow${a.rank===1?" top":""}"><div class="recrank">#${a.rank}</div><div class="recbody"><div class="reccode">${esc(a.course.code)} — ${esc(a.course.title)}</div><div class="recmeta">${a.course.credit_hours} credits · Semester ${a.course.recommended_semester} · ${esc(a.course.category)} · Opens ${a.unlock_value} later course(s)</div><div class="recwhy">Why recommended: ${a.course.prerequisites.length?`previous course(s) done (${a.course.prerequisites.map(esc).join(", ")})`:"no previous course needed"} · ${a.semester_appropriate?`fits semester ${a.course.recommended_semester}`:`ahead of schedule (semester ${a.course.recommended_semester}), so ranked lower`}${a.course.category==="Core"?" · Core course, ranked before electives":""}.</div><div class="recbtns"><button class="btn ghost small" data-anscheck="${esc(a.course.code)}">Check this course</button></div></div></div>`).join("")}</div>`
           +(result.eligible.length>24?`<div class="shownote">Showing the top 24 of ${result.eligible.length} ready courses.</div>`:"")
           +(result.suggested_load.length?`<div class="recload"><b>Suggested load:</b> <span class="codes">${result.suggested_load.map(a=>esc(a.course.code)).join(" · ")}</span> — <b>${result.suggested_credits} credits</b> (max 18).</div>`:"")
         : allDone
@@ -2512,7 +2511,7 @@ function renderPrediction(){
     }
     const tree=proveEligible(courses,profile(),code);
     const missingChips=tree.success?""
-      : `<h3>Mark done first</h3><div class="chips">${[...a.missing_all].sort((x,y)=>{ const cx=courses.find(c=>c.code===x), cy=courses.find(c=>c.code===y); return ((cx?cx.recommended_semester:9)-(cy?cy.recommended_semester:9))||x.localeCompare(y); }).map((m,i)=>`<button class="chip" data-done="${esc(m)}" aria-pressed="false" aria-label="Mark ${esc(m)} as done" title="Mark ${esc(m)} done">${i+1} · ✓ ${esc(m)}</button>`).join("")}</div>`;
+      : `<h3>Complete first, in this order</h3><div class="chips">${[...a.missing_all].sort((x,y)=>{ const cx=courses.find(c=>c.code===x), cy=courses.find(c=>c.code===y); return ((cx?cx.recommended_semester:9)-(cy?cy.recommended_semester:9))||x.localeCompare(y); }).map((m,i)=>`<span class="chip">${i+1} · ${esc(m)}</span>`).join("")}</div><p class="small">When a course is passed, mark it done from Students.</p>`;
     box.innerHTML=`<div class="pred">${checkForLine()}`
       +verdictHtml(tree.success?"yes":"no",tree.success?`YES — you can take ${code} now`:"NOT YET — complete the previous course(s) first")
       +ansMeta([`${a.course.code} · ${a.course.title}`,`${a.course.credit_hours} credits`,
@@ -2523,7 +2522,7 @@ function renderPrediction(){
       +`<p class="small">${esc(a.course.code)} ${esc(a.course.title)} · ${a.course.credit_hours} credits · Semester ${a.course.recommended_semester}</p>
       <ul>${(tree.success?a.reasons.slice(0,1):a.reasons.slice(0,2)).map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`
       +missingChips
-      +answerActions(code,tree.success?`<button class="btn small" data-ansdone="${esc(code)}">✓ Mark ${esc(code)} as done</button>`:"")
+      +answerActions(code,"")
       +`<h3>Proof</h3><div class="proof" tabindex="0" role="region" aria-label="Step-by-step proof for ${esc(code)}">${proofHtml(tree,0)}</div></div>`;
     wireAnswerActions(box);
   }else if(qType==="missing"){
@@ -2540,9 +2539,9 @@ function renderPrediction(){
           a.missing_all.length?`${a.missing_direct.length} directly before it`:"All previous courses done",
           a.missing_all.length?`Earliest semester ${a.earliest_semester}`:`Choice #${a.rank||"-"}`])
       +(a.missing_all.length
-        ? `<p class="small">In order — tap to mark done:</p><div class="chips">${[...a.missing_all].sort((x,y)=>{ const cx=courses.find(c=>c.code===x), cy=courses.find(c=>c.code===y); return ((cx?cx.recommended_semester:9)-(cy?cy.recommended_semester:9))||x.localeCompare(y); }).map((m,i)=>`<button class="chip" data-done="${esc(m)}" aria-pressed="false" aria-label="Mark ${esc(m)} as done" title="Mark ${esc(m)} done">${i+1} · ✓ ${esc(m)}</button>`).join("")}</div><p class="small">Directly before ${esc(code)}: ${a.missing_direct.map(esc).join(", ")||"—"} · Earliest semester: ${a.earliest_semester}</p>`
+        ? `<p class="small">Complete these first, in this order:</p><div class="chips">${[...a.missing_all].sort((x,y)=>{ const cx=courses.find(c=>c.code===x), cy=courses.find(c=>c.code===y); return ((cx?cx.recommended_semester:9)-(cy?cy.recommended_semester:9))||x.localeCompare(y); }).map((m,i)=>`<span class="chip">${i+1} · ${esc(m)}</span>`).join("")}</div><p class="small">Directly before ${esc(code)}: ${a.missing_direct.map(esc).join(", ")||"—"} · Earliest semester: ${a.earliest_semester}</p><p class="small">When a course is passed, mark it done from Students.</p>`
         : `<p class="small">All previous courses are done.</p>`)
-      +answerActions(code,a.missing_all.length?"":`<button class="btn small" data-ansdone="${esc(code)}">✓ Mark ${esc(code)} as done</button>`)
+      +answerActions(code,"")
       +`</div>`;
     wireAnswerActions(box);
   }else if(qType==="unlocks"){
@@ -2903,6 +2902,9 @@ async function runSelfTest(){
         check($("graphBox").querySelectorAll(".gnode").length===Math.min(courses.length,MAP_CAP),"every course is a visible map node ("+$("graphBox").querySelectorAll(".gnode").length+")");
         check($("graphBox").querySelectorAll(".gedge").length>0||!courses.some(c=>c.prerequisites.length),"map shows prerequisite arrows between nodes");
         check(activeView!=="courses"?!canEditCourses():true,"course editing locked outside All Courses");
+        check(activeView!=="students"?!canEditStudents():true,"student editing locked outside Students");
+        check(!document.querySelector("[data-ansdone],[data-readydone],[data-done],#n_done"),"no mark-done control in Check, Recommend or Home");
+        check(![...document.querySelectorAll("button")].some(b=>/mark.*done/i.test(b.textContent)&&!b.closest("#view-students")),"mark-done buttons exist only on Students");
         const journey={student_id:"TEST-1",name:"Test Student",current_semester:1,completed_courses:[]};
         check(advise(sampleCourses,journey).eligible.length===3,"new student gets recommendations");
         journey.completed_courses=["CS101","CS102","MTH101"];
