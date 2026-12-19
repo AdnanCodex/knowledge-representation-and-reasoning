@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="logo.svg" alt="CourseCompass logo" width="420">
+</p>
+
 # CourseCompass: Smart University Course Advisor
 
 CourseCompass is a Smart University Course Advisor and course prerequisite checker. I built it for my Knowledge Representation and Reasoning course. The knowledge base is written in Prolog, and the same courses are also modelled as a Protégé ontology.
@@ -25,6 +29,7 @@ The database folder has the SQL schema and the sample data, with 27 courses and 
 ```
 4-project/
 ├── README.md
+├── logo.svg
 ├── knowledge-base/
 │   ├── courses.pl          Prolog facts: courses and prerequisites
 │   ├── rules.pl            Prolog rules for eligibility and recommendation

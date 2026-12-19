@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="280" viewBox="0 0 840 280" role="img" aria-labelledby="title desc">
+  <title id="title">CourseCompass logo</title>
+  <desc id="desc">An orange open compass ring with a needle, next to the CourseCompass name and the tagline Smart University Course Advisor.</desc>
+  <rect x="2" y="2" width="836" height="276" rx="36" fill="#ffffff" stroke="#fed7aa" stroke-width="3"/>
+  <!-- Open C compass ring -->
+  <path d="M 191 68 A 88 88 0 1 0 191 212" fill="none" stroke="#f97316" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="140" cy="140" r="62" fill="none" stroke="#ffedd5" stroke-width="3"/>
+  <!-- Compass needle -->
+  <polygon points="140,76 159,140 140,140" fill="#f97316"/>
+  <polygon points="140,76 121,140 140,140" fill="#fb923c"/>
+  <polygon points="140,204 159,140 140,140" fill="#1f2937"/>
+  <polygon points="140,204 121,140 140,140" fill="#4b5563"/>
+  <circle cx="140" cy="140" r="11" fill="#ffffff" stroke="#f97316" stroke-width="5"/>
+  <!-- Done and ready dots -->
+  <circle cx="78" cy="78" r="14" fill="#22c55e" stroke="#ffffff" stroke-width="5"/>
+  <circle cx="191" cy="212" r="13" fill="#f59e0b" stroke="#ffffff" stroke-width="5"/>
+  <!-- Wordmark -->
+  <text x="268" y="134" font-family="Arial, Helvetica, sans-serif" font-size="63" font-weight="700" fill="#1f2937">Course<tspan fill="#ea580c">Compass</tspan></text>
+  <text x="272" y="184" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" letter-spacing="3.5" fill="#6b7280">SMART UNIVERSITY COURSE ADVISOR</text>
+  <rect x="272" y="204" width="96" height="6" rx="3" fill="#f97316"/>
+</svg>

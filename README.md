@@ -6,6 +6,10 @@ The topics covered are First Order Logic, Prolog, OWL ontologies in Protégé, a
 
 ## My project: CourseCompass
 
+<p align="center">
+  <img src="4-project/logo.svg" alt="CourseCompass logo" width="360">
+</p>
+
 CourseCompass is a Smart University Course Advisor. A student can check if they can take a course, see which prerequisites are missing, and get recommendations for the next semester. Every answer comes with a reason and a step by step proof.
 
 It does not use machine learning. The answers come from facts and rules. The same data is written in Prolog, in an OWL ontology, and in a SQL database with 27 courses, 39 prerequisite links and 5 students.
