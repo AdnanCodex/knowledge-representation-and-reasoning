@@ -22,7 +22,7 @@ Hands-on **Knowledge Representation and Reasoning** in Python, Prolog and OWL �
 
 A pure KRR **Smart University Course Advisor** that recommends courses by **logic, not guesswork** — every verdict comes with its proof (facts + rules + inference steps). No ML, no DL.
 
-- 🧭 **Live web app** + **Windows app** (single-file Setup `.exe`) · ⚙️ Rules **R1–R8** in **FOL, SWI-Prolog, OWL and JavaScript** · 🗄️ **SQL database** (27 courses, 39 prerequisite links, 5 students) · 🦉 **Protégé OWL ontology** · ⚠️ Conflict & broken-record detection · ✅ **11/11 engine tests**
+- 🧭 **Live web app** + **Windows app** (single-file Setup `.exe`) · ⚙️ Rules **R1–R8** in **FOL, SWI-Prolog, OWL and JavaScript** · 🗄️ **SQL database** (27 courses, 39 prerequisite links, 5 students) · 🦉 **Protégé OWL ontology** · ⚠️ Conflict & broken-record detection
 
 **▶ Try it live: [coursecompass-psi.vercel.app](https://coursecompass-psi.vercel.app/)** · Source: [`4-project/`](https://github.com/AdnanCodex/knowledge-representation-and-reasoning/tree/main/4-project)
 
@@ -52,7 +52,6 @@ pip install sympy owlready2 rdflib jupyter
 
 # Project (Part 4): CourseCompass
 cd 4-project
-node tests/engine-tests.js                 # 11/11 tests
 # Web: open web/index.html, or use the live demo
 # Windows: download CourseCompass-Setup.exe from the Releases page
 ```
@@ -65,7 +64,7 @@ node tests/engine-tests.js                 # 11/11 tests
 ├── 2-prolog/              Prolog programming (1 notebook + 3 .pl programs)
 ├── 3-protege/             OWL ontologies (notebook + 2 .owl files)
 └── 4-project/             CourseCompass — knowledge-base (FOL/Prolog/Protégé),
-                           database, reasoning-engine, web, desktop, docs, tests
+                           database, reasoning-engine, web, desktop, docs
 ```
 </details>
 
