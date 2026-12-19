@@ -1,9 +1,5 @@
 <p align="center">
-  <img src="logo.svg" alt="CourseCompass logo, Smart University Course Advisor animated compass" width="520">
-</p>
-
-<p align="center">
-  <img src="banner.svg" alt="CourseCompass course route animation, done to ready to locked courses" width="720">
+  <img src="logo.svg" alt="CourseCompass logo, Smart University Course Advisor compass" width="520">
 </p>
 
 <h1 align="center">CourseCompass: Smart University Course Advisor</h1>
@@ -115,8 +111,7 @@ The first query checks eligibility for CS501 Artificial Intelligence. The second
 ```
 4-project/
 ├── README.md
-├── logo.svg                  animated logo
-├── banner.svg                animated course route
+├── logo.svg                  project logo
 ├── knowledge-base/
 │   ├── prolog/
 │   │   ├── courses.pl        course facts
