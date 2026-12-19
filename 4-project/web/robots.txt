@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://coursecompass-psi.vercel.app/sitemap.xml

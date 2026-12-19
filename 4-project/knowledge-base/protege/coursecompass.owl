@@ -1,0 +1,286 @@
+<?xml version="1.0"?>
+<!-- CourseCompass OWL ontology. Open in Protege. 27 course individuals, 39 hasPrerequisite links. -->
+<rdf:RDF xmlns="http://coursecompass.example/ontology#"
+     xml:base="http://coursecompass.example/ontology"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+  <owl:Ontology rdf:about="http://coursecompass.example/ontology">
+    <rdfs:label>CourseCompass — Smart University Course Advisor</rdfs:label>
+    <rdfs:comment>Course prerequisite knowledge base by Muhammad Adnan.</rdfs:comment>
+  </owl:Ontology>
+  <owl:Class rdf:about="#Course"><rdfs:label>Course</rdfs:label></owl:Class>
+  <owl:Class rdf:about="#Student"><rdfs:label>Student</rdfs:label></owl:Class>
+  <owl:Class rdf:about="#CoreCourse"><rdfs:subClassOf rdf:resource="#Course"/></owl:Class>
+  <owl:Class rdf:about="#ElectiveCourse"><rdfs:subClassOf rdf:resource="#Course"/></owl:Class>
+  <owl:ObjectProperty rdf:about="#hasPrerequisite">
+    <rdfs:domain rdf:resource="#Course"/><rdfs:range rdf:resource="#Course"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#completed">
+    <rdfs:domain rdf:resource="#Student"/><rdfs:range rdf:resource="#Course"/>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="#eligibleFor">
+    <rdfs:domain rdf:resource="#Student"/><rdfs:range rdf:resource="#Course"/>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="#courseCode"><rdfs:domain rdf:resource="#Course"/></owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#creditHours"><rdfs:domain rdf:resource="#Course"/></owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#recommendedSemester"><rdfs:domain rdf:resource="#Course"/></owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#category"><rdfs:domain rdf:resource="#Course"/></owl:DatatypeProperty>
+  <owl:NamedIndividual rdf:about="#CS101">
+    <rdf:type rdf:resource="#Course"/>
+    <rdfs:label>Programming Fundamentals</rdfs:label>
+    <courseCode>CS101</courseCode>
+    <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+    <recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</recommendedSemester>
+    <category>Core</category>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#CS102">
+    <rdf:type rdf:resource="#Course"/>
+    <rdfs:label>Introduction to Computing</rdfs:label>
+    <courseCode>CS102</courseCode>
+    <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</creditHours>
+    <recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</recommendedSemester>
+    <category>Core</category>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#MTH101">
+    <rdf:type rdf:resource="#Course"/>
+    <rdfs:label>Calculus I</rdfs:label>
+    <courseCode>MTH101</courseCode>
+    <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+    <recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</recommendedSemester>
+    <category>Core</category>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#CS201">
+    <rdf:type rdf:resource="#Course"/>
+    <rdfs:label>Object-Oriented Programming</rdfs:label>
+    <courseCode>CS201</courseCode>
+    <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+    <recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</recommendedSemester>
+    <category>Core</category>
+    <hasPrerequisite rdf:resource="#CS101"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#MTH201">
+    <rdf:type rdf:resource="#Course"/>
+    <rdfs:label>Linear Algebra</rdfs:label>
+    <courseCode>MTH201</courseCode>
+    <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+    <recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</recommendedSemester>
+    <category>Core</category>
+    <hasPrerequisite rdf:resource="#MTH101"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#CS202">
+    <rdf:type rdf:resource="#Course"/>
+    <rdfs:label>Discrete Structures</rdfs:label>
+    <courseCode>CS202</courseCode>
+    <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+    <recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</recommendedSemester>
+    <category>Core</category>
+    <hasPrerequisite rdf:resource="#MTH101"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#CS301">
+    <rdf:type rdf:resource="#Course"/>
+    <rdfs:label>Data Structures and Algorithms</rdfs:label>
+    <courseCode>CS301</courseCode>
+    <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+    <recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</recommendedSemester>
+    <category>Core</category>
+    <hasPrerequisite rdf:resource="#CS201"/>
+    <hasPrerequisite rdf:resource="#CS202"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#MTH301">
+    <rdf:type rdf:resource="#Course"/>
+    <rdfs:label>Probability and Statistics</rdfs:label>
+    <courseCode>MTH301</courseCode>
+    <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+    <recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</recommendedSemester>
+    <category>Core</category>
+    <hasPrerequisite rdf:resource="#MTH101"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#CS302">
+    <rdf:type rdf:resource="#Course"/>
+    <rdfs:label>Database Systems</rdfs:label>
+    <courseCode>CS302</courseCode>
+    <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+    <recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</recommendedSemester>
+    <category>Core</category>
+    <hasPrerequisite rdf:resource="#CS201"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#CS303">
+    <rdf:type rdf:resource="#Course"/>
+    <rdfs:label>Computer Networks</rdfs:label>
+    <courseCode>CS303</courseCode>
+    <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+    <recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</recommendedSemester>
+    <category>Core</category>
+    <hasPrerequisite rdf:resource="#CS301"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#CS401">
+    <rdf:type rdf:resource="#Course"/>
+    <rdfs:label>Operating Systems</rdfs:label>
+    <courseCode>CS401</courseCode>
+    <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+    <recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</recommendedSemester>
+    <category>Core</category>
+    <hasPrerequisite rdf:resource="#CS301"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#CS402">
+    <rdf:type rdf:resource="#Course"/>
+    <rdfs:label>Theory of Automata</rdfs:label>
+    <courseCode>CS402</courseCode>
+    <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+    <recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</recommendedSemester>
+    <category>Core</category>
+    <hasPrerequisite rdf:resource="#CS202"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#CS403">
+    <rdf:type rdf:resource="#Course"/>
+    <rdfs:label>Software Engineering</rdfs:label>
+    <courseCode>CS403</courseCode>
+    <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+    <recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</recommendedSemester>
+    <category>Core</category>
+    <hasPrerequisite rdf:resource="#CS201"/>
+    <hasPrerequisite rdf:resource="#CS302"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#CS501">
+    <rdf:type rdf:resource="#Course"/>
+    <rdfs:label>Artificial Intelligence</rdfs:label>
+    <courseCode>CS501</courseCode>
+    <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+    <recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</recommendedSemester>
+    <category>Core</category>
+    <hasPrerequisite rdf:resource="#CS301"/>
+    <hasPrerequisite rdf:resource="#MTH301"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#CS502">
+    <rdf:type rdf:resource="#Course"/>
+    <rdfs:label>Machine Learning</rdfs:label>
+    <courseCode>CS502</courseCode>
+    <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+    <recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</recommendedSemester>
+    <category>Core</category>
+    <hasPrerequisite rdf:resource="#CS501"/>
+    <hasPrerequisite rdf:resource="#MTH201"/>
+    <hasPrerequisite rdf:resource="#MTH301"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#CS503">
+    <rdf:type rdf:resource="#Course"/>
+    <rdfs:label>Data Mining</rdfs:label>
+    <courseCode>CS503</courseCode>
+    <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+    <recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</recommendedSemester>
+    <category>Elective</category>
+    <hasPrerequisite rdf:resource="#CS302"/>
+    <hasPrerequisite rdf:resource="#MTH301"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#CS601">
+    <rdf:type rdf:resource="#Course"/>
+    <rdfs:label>Deep Learning</rdfs:label>
+    <courseCode>CS601</courseCode>
+    <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+    <recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</recommendedSemester>
+    <category>Core</category>
+    <hasPrerequisite rdf:resource="#CS502"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#CS602">
+    <rdf:type rdf:resource="#Course"/>
+    <rdfs:label>Natural Language Processing</rdfs:label>
+    <courseCode>CS602</courseCode>
+    <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+    <recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</recommendedSemester>
+    <category>Elective</category>
+    <hasPrerequisite rdf:resource="#CS502"/>
+    <hasPrerequisite rdf:resource="#CS402"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#CS603">
+    <rdf:type rdf:resource="#Course"/>
+    <rdfs:label>Computer Vision</rdfs:label>
+    <courseCode>CS603</courseCode>
+    <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+    <recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</recommendedSemester>
+    <category>Elective</category>
+    <hasPrerequisite rdf:resource="#CS502"/>
+    <hasPrerequisite rdf:resource="#MTH201"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#CS604">
+    <rdf:type rdf:resource="#Course"/>
+    <rdfs:label>Knowledge Representation and Reasoning</rdfs:label>
+    <courseCode>CS604</courseCode>
+    <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+    <recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</recommendedSemester>
+    <category>Core</category>
+    <hasPrerequisite rdf:resource="#CS501"/>
+    <hasPrerequisite rdf:resource="#CS402"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#CS701">
+    <rdf:type rdf:resource="#Course"/>
+    <rdfs:label>Generative AI</rdfs:label>
+    <courseCode>CS701</courseCode>
+    <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+    <recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</recommendedSemester>
+    <category>Elective</category>
+    <hasPrerequisite rdf:resource="#CS601"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#CS702">
+    <rdf:type rdf:resource="#Course"/>
+    <rdfs:label>Reinforcement Learning</rdfs:label>
+    <courseCode>CS702</courseCode>
+    <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+    <recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</recommendedSemester>
+    <category>Elective</category>
+    <hasPrerequisite rdf:resource="#CS502"/>
+    <hasPrerequisite rdf:resource="#MTH301"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#CS703">
+    <rdf:type rdf:resource="#Course"/>
+    <rdfs:label>Big Data Analytics</rdfs:label>
+    <courseCode>CS703</courseCode>
+    <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+    <recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</recommendedSemester>
+    <category>Elective</category>
+    <hasPrerequisite rdf:resource="#CS503"/>
+    <hasPrerequisite rdf:resource="#CS302"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#CS704">
+    <rdf:type rdf:resource="#Course"/>
+    <rdfs:label>Cyber Security</rdfs:label>
+    <courseCode>CS704</courseCode>
+    <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+    <recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</recommendedSemester>
+    <category>Elective</category>
+    <hasPrerequisite rdf:resource="#CS401"/>
+    <hasPrerequisite rdf:resource="#CS303"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#CS801">
+    <rdf:type rdf:resource="#Course"/>
+    <rdfs:label>AI Agents and Intelligent Systems</rdfs:label>
+    <courseCode>CS801</courseCode>
+    <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+    <recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</recommendedSemester>
+    <category>Elective</category>
+    <hasPrerequisite rdf:resource="#CS604"/>
+    <hasPrerequisite rdf:resource="#CS601"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#CS802">
+    <rdf:type rdf:resource="#Course"/>
+    <rdfs:label>Final Year Project</rdfs:label>
+    <courseCode>CS802</courseCode>
+    <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</creditHours>
+    <recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</recommendedSemester>
+    <category>Core</category>
+    <hasPrerequisite rdf:resource="#CS403"/>
+    <hasPrerequisite rdf:resource="#CS501"/>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="#CS803">
+    <rdf:type rdf:resource="#Course"/>
+    <rdfs:label>Robotics</rdfs:label>
+    <courseCode>CS803</courseCode>
+    <creditHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</creditHours>
+    <recommendedSemester rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</recommendedSemester>
+    <category>Elective</category>
+    <hasPrerequisite rdf:resource="#CS501"/>
+    <hasPrerequisite rdf:resource="#MTH201"/>
+  </owl:NamedIndividual>
+</rdf:RDF>

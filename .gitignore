@@ -16,3 +16,9 @@ kb.pl
 Thumbs.db
 .vscode/
 .idea/
+
+# Node / Vercel / desktop build
+node_modules/
+.vercel/
+dist/
+*.db

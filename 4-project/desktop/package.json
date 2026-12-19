@@ -1,0 +1,8 @@
+{
+ "name": "coursecompass",
+ "productName": "CourseCompass",
+ "version": "1.0.0",
+ "description": "CourseCompass \u2014 Smart University Course Advisor (desktop app)",
+ "main": "main.js",
+ "author": "Muhammad Adnan"
+}
