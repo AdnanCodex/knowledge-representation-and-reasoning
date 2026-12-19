@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="150" viewBox="0 0 840 150" role="img" aria-labelledby="title desc">
+  <title id="title">Course route from done to ready to locked</title>
+  <desc id="desc">An animated route line passing a green done course, an orange ready course and a grey locked course.</desc>
+  <rect x="2" y="2" width="836" height="146" rx="28" fill="#fff7ed" stroke="#fed7aa" stroke-width="3"/>
+  <!-- Route line -->
+  <path id="route" d="M 120 75 C 260 25, 340 125, 420 75 C 500 25, 580 125, 720 75"
+        fill="none" stroke="#fdba74" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 12">
+    <animate attributeName="stroke-dashoffset" values="220;0" dur="6s" repeatCount="indefinite"/>
+  </path>
+  <!-- Moving dot along the route -->
+  <circle r="9" fill="#ea580c" stroke="#ffffff" stroke-width="4">
+    <animateMotion dur="6s" repeatCount="indefinite">
+      <mpath href="#route"/>
+    </animateMotion>
+  </circle>
+  <!-- Done node -->
+  <circle cx="120" cy="75" r="30" fill="#22c55e" stroke="#ffffff" stroke-width="6"/>
+  <path d="M 107 75 l 9 10 l 18 -20" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="120" y="132" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#15803d">Done</text>
+  <!-- Ready node -->
+  <circle cx="420" cy="75" r="30" fill="#f97316" stroke="#ffffff" stroke-width="6">
+    <animate attributeName="r" values="30;34;30" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+  <text x="420" y="85" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#ffffff">?</text>
+  <text x="420" y="132" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#ea580c">Ready to take</text>
+  <!-- Locked node -->
+  <circle cx="720" cy="75" r="30" fill="#9ca3af" stroke="#ffffff" stroke-width="6"/>
+  <rect x="707" y="72" width="26" height="20" rx="4" fill="#ffffff"/>
+  <path d="M 711 72 v -6 a 9 9 0 0 1 18 0 v 6" fill="none" stroke="#ffffff" stroke-width="6"/>
+  <text x="720" y="132" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#6b7280">Locked</text>
+</svg>

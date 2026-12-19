@@ -1,0 +1,42 @@
+% Prerequisite facts — 39 direct edges
+% prerequisite(Course, RequiredCourse).
+
+prerequisite(cs201, cs101).
+prerequisite(mth201, mth101).
+prerequisite(cs202, mth101).
+prerequisite(cs301, cs201).
+prerequisite(cs301, cs202).
+prerequisite(mth301, mth101).
+prerequisite(cs302, cs201).
+prerequisite(cs303, cs301).
+prerequisite(cs401, cs301).
+prerequisite(cs402, cs202).
+prerequisite(cs403, cs201).
+prerequisite(cs403, cs302).
+prerequisite(cs501, cs301).
+prerequisite(cs501, mth301).
+prerequisite(cs502, cs501).
+prerequisite(cs502, mth201).
+prerequisite(cs502, mth301).
+prerequisite(cs503, cs302).
+prerequisite(cs503, mth301).
+prerequisite(cs601, cs502).
+prerequisite(cs602, cs502).
+prerequisite(cs602, cs402).
+prerequisite(cs603, cs502).
+prerequisite(cs603, mth201).
+prerequisite(cs604, cs501).
+prerequisite(cs604, cs402).
+prerequisite(cs701, cs601).
+prerequisite(cs702, cs502).
+prerequisite(cs702, mth301).
+prerequisite(cs703, cs503).
+prerequisite(cs703, cs302).
+prerequisite(cs704, cs401).
+prerequisite(cs704, cs303).
+prerequisite(cs801, cs604).
+prerequisite(cs801, cs601).
+prerequisite(cs802, cs403).
+prerequisite(cs802, cs501).
+prerequisite(cs803, cs501).
+prerequisite(cs803, mth201).

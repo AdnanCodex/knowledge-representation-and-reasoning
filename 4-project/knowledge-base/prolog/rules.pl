@@ -1,5 +1,5 @@
 % CourseCompass reasoning rules (R1-R8)
-% Load courses.pl first, then your student facts, then this file.
+% Load order: courses.pl, prerequisites.pl, student facts, then this file.
 % Student facts use: completed(Student, Course). current_semester(Student, N).
 
 % R1: transitive prerequisites
